@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b1e9d4202a0b878bf054235ade37831259d97e6621d6d3835786c142bb014e10",
+  "pageVersion": "sha256:063d74d31e87a35d9d570bd9f49b083e1e04a99fb7bf7a012991d9e6210b7fc5",
   "claims": [
     {
       "id": "claim_f1326c781a8f4cf59af88e514102679d",
@@ -79,10 +79,136 @@
           "version": "repo-lines-v1:sha256:ebabb98a5f5b3274235c2f65a48484e0dc54b38f29542229a498fe32b0e6b9b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg1MjE3ODgwYzA5MzRhY2ZlYmE3MTEwYTg1NTdkNGYxZTYyNjhjZmI0MzkzMTNhNjgyYjdhZjM0ZjU0NGVhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQxY2NhMTBkZjA3MmYzYjBhZTFhY2YzZWViYTRlYTlkZGU2ZTgwMjBlMWY2N2E5OWI5YWI0ZjAxNDliNmUzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y3MjRkOGQ3MjI5MjE5MTkyMjIxNWZlYjM5NTljNzI5NjAzMTNkYzdjNjhlNmRlNDYwYzYyNjJmOWU0MjBlYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_e12a138030b946f2a52b364ce2ed6d28",
+      "statement": "The app is a client-only Vite and React 19 single-page application that talks to an external Ulabase service; it has no backend of its own.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:592046a539d66555d0b16cbbd50c2a393294e561b9a201c6f47a3ad61c1362de"
+        },
+        {
+          "resource": "repo://index.html",
+          "version": "repo-file-v1:sha256:03483b3625852b9a10b2d20d7ba572da363625f5615a59aa29e232d77b57c820"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:fcb093acc56354472b28a73cb7202596192be756fff5e21b26fd0c4bf9784600"
+        },
+        {
+          "resource": "repo://src/pages/welcome/Welcome.tsx",
+          "version": "repo-file-v1:sha256:df95ba64e3b7d8eecc06ee04a1c6b05b38770f8c34a15a2abe7b9fd8c4ea278e"
+        }
+      ]
+    },
+    {
+      "id": "claim_79353df17e0442b8a0022173eaad2642",
+      "statement": "main.tsx mounts RhAuthProvider inside BrowserRouter and StrictMode, passing apiBaseUrl from environment.apiUrl and config.onError set to consentsOnError, then renders App.",
+      "evidence": [
+        {
+          "resource": "repo://src/main.tsx",
+          "version": "repo-file-v1:sha256:12ed3a52d4a5cab45ffcd18868b7d9dc8d2ca836ee17e679e1b63be8ad7ce950"
+        }
+      ]
+    },
+    {
+      "id": "claim_25ff482537844e43a50d6e9c5934b5ea",
+      "statement": "On mount App.tsx captures an OAuth fragment access_token and hands it to setToken and scheduleRefresh, and a ?flow=signup query marker sets the just-signed-up flag via setJustSignedUp; both the hash and the flow parameter are then removed from the URL with history.replaceState.",
+      "evidence": [
+        {
+          "resource": "repo://src/App.tsx",
+          "version": "repo-file-v1:sha256:9067208168599ac0a52a13f310855e9ffce4c3076aecf0d67a25d32464d930dc"
+        },
+        {
+          "resource": "repo://src/just-signed-up.ts",
+          "version": "repo-file-v1:sha256:715d87aba0c654c526dadb8cb74cfd52eee85d29ff53bc3a192482edcc9d0448"
+        }
+      ]
+    },
+    {
+      "id": "claim_23149a623f14441c90b46f8e4527599d",
+      "statement": "The just-signed-up module flag is consumed by Shell, which shows a one-time welcome banner for a new signup and then clears the flag.",
+      "evidence": [
+        {
+          "resource": "repo://src/just-signed-up.ts",
+          "version": "repo-file-v1:sha256:715d87aba0c654c526dadb8cb74cfd52eee85d29ff53bc3a192482edcc9d0448"
+        },
+        {
+          "resource": "repo://src/pages/shell/Shell.tsx",
+          "version": "repo-file-v1:sha256:04de41b2266c3118781702ee4fc7f1ee350a353c0eab700c35dcfeb561099023"
+        }
+      ]
+    },
+    {
+      "id": "claim_a177ad8c324c436fa2aa7ed4185ea892",
+      "statement": "The same environment.features block drives both the React route tree and UI controls (signup, verify, forgot and reset password, team invitations, and OAuth buttons), so turning a flag off removes the routes and the controls together.",
+      "evidence": [
+        {
+          "resource": "repo://src/environments/environment.ts",
+          "version": "repo-file-v1:sha256:2e766ace18ee676937ea49f80d705a8198e39e24e30a565974ee3ecfcb6775b6"
+        },
+        {
+          "resource": "repo://src/pages/auth/login/Login.tsx",
+          "version": "repo-file-v1:sha256:b057f54bb47a1e9e6408af65ff6a4a069a6b212bcbe324410587bb31c022c4b9"
+        },
+        {
+          "resource": "repo://src/routes.tsx",
+          "version": "repo-file-v1:sha256:f04f404c143022ac83a7148fb639cc013cbe83f34a374b0b0173c983109c469a"
+        }
+      ]
+    },
+    {
+      "id": "claim_2400c57ea6d4461fb6ce16c9957cc892",
+      "statement": "The route tree is a public Welcome page at / and at the catch-all *, unguarded invitation Accept at both auth/activate and invitations/accept when teamInvitations is on, PublicGuard-wrapped auth pages, and an AuthGuard-wrapped Shell (home, teams, teams/new, teams/:id, account) as a pathless parent; every page component is lazy-loaded inside a Suspense wrapper.",
+      "evidence": [
+        {
+          "resource": "repo://src/routes.tsx",
+          "version": "repo-file-v1:sha256:f04f404c143022ac83a7148fb639cc013cbe83f34a374b0b0173c983109c469a"
+        }
+      ]
+    },
+    {
+      "id": "claim_97a7c1bc60a54fcd92e423cbfc67cb0d",
+      "statement": "Welcome renders at both / and * and, when the user is authenticated, redirects to /home instead of showing the marketing page.",
+      "evidence": [
+        {
+          "resource": "repo://src/pages/welcome/Welcome.tsx",
+          "version": "repo-file-v1:sha256:df95ba64e3b7d8eecc06ee04a1c6b05b38770f8c34a15a2abe7b9fd8c4ea278e"
+        },
+        {
+          "resource": "repo://src/routes.tsx",
+          "version": "repo-file-v1:sha256:f04f404c143022ac83a7148fb639cc013cbe83f34a374b0b0173c983109c469a"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f7a3397055949e9822af213e79c0007",
+      "statement": "ulabase.setup.ts imports the same environment.ts module the app uses, reads environment.features in Node (where import.meta.env is undefined so apiUrl falls back to empty), and derives the service Features toggles registration, verification, password-reset, invitations, and oauth from the app's flags, so the two lists cannot drift.",
+      "evidence": [
+        {
+          "resource": "repo://src/environments/environment.ts",
+          "version": "repo-file-v1:sha256:2e766ace18ee676937ea49f80d705a8198e39e24e30a565974ee3ecfcb6775b6"
+        },
+        {
+          "resource": "repo://ulabase.setup.ts",
+          "version": "repo-file-v1:sha256:ef055cf6316bccad1ba3bed0c2111bf2142b74cec4c2ce56726b585d9394f6da"
+        }
+      ]
+    },
+    {
+      "id": "claim_30198530c0234437be93ded7a7656a8a",
+      "statement": "ulabase.setup.ts is the service configuration source of truth: idempotent check-apply steps install the accounts feature, set branding, sync derived feature toggles and frontend URLs into the accounts config, optionally configure Google OAuth credentials, register the app origin on the origin allowlist, and finally appPointsAtService writes the service URL as VITE_API_URL into the run's .env file.",
+      "evidence": [
+        {
+          "resource": "repo://ulabase.setup.ts",
+          "version": "repo-file-v1:sha256:ef055cf6316bccad1ba3bed0c2111bf2142b74cec4c2ce56726b585d9394f6da"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-19T08:38:08.737Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-28T16:15:16.279Z"
   }
 }
