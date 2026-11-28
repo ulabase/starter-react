@@ -5,19 +5,25 @@ description: How the ulabase CLI and the ulabase.setup.ts / ulabase.setup.consen
 tags: [operations, ulabase, setup, cli, consents, feature-flags, configuration]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-10T15:39:31.005Z
+    at: 2026-11-28T16:15:16.279Z
 sources:
+  - id: openwiki-source-85884d40cc08e6bac4704a9c
+    resource: repo://.env.development
+  - id: openwiki-source-a2259ae012f6ff709bd17d1d
+    resource: repo://.env.production
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
   - id: openwiki-source-a3fd7ec517783a7d5d8842d0
     resource: repo://src/consents-signal.ts
+  - id: openwiki-source-eaae96b81373abab97667f4f
+    resource: repo://src/environments/environment.ts
   - id: openwiki-source-c1d5327fe44e08cda82fcf83
     resource: repo://ulabase.setup.consents.ts
   - id: openwiki-source-34f568b222540eb11aa44859
     resource: repo://ulabase.setup.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-10T15:39:31.005Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
 ---
 
 # Service Setup with Ulabase CLI
@@ -37,19 +43,22 @@ ulabase login                              # paste a token from ulabase.com
 npm i -D @ulabase/cli
 ```
 
-The starter includes `@ulabase/cli` as a dev dependency in `package.json` (pinned at `^0.14.0`). The CLI authenticates against Ulabase and stores a token locally; all subsequent commands use this token. The setup files are TypeScript executed directly by the CLI, which is why Node.js 22.18 or later is required to run them.
+The starter includes `@ulabase/cli` as a dev dependency in `package.json` (pinned at `^0.16.0`). The CLI authenticates against Ulabase and stores a token locally; all subsequent commands use this token. The setup files are TypeScript executed directly by the CLI, which is why Node.js 22.18 or later is required to run them.
 
 ## Setup Workflow
 
 ### Basic Setup
 
 ```bash
-ulabase setup --srv <srvId>                # apply all steps
-ulabase setup --srv <srvId> --dry-run      # check only, report what's missing
+ulabase setup --srv <srvId>                     # apply all steps, target .env.development
+ulabase setup --srv <srvId> --env production    # target .env.production instead
+ulabase setup --srv <srvId> --dry-run           # check only, report what's missing
 ulabase setup --srv <srvId> --file ulabase.setup.consents.ts   # with consents gate
 ```
 
-The `<srvId>` is the six-character identifier from your service URL (e.g., `abc123` in `https://abc123.ulabase.app`).
+The `<srvId>` is the six-character identifier from your service URL (e.g., `abc123` in `https://abc123.ulabase.app`). Each run targets one environment: the final step writes the service URL into that environment's `.env.<env>` file next to the setup file — `ulabase setup --srv <id>` writes `.env.development`, and `ulabase setup --srv <id> --env production` writes `.env.production`. A CLI older than `--env` always targets development.
+
+Both files ship in the repo with an empty `VITE_API_URL` (empty shows the app's "configure your service" screen). Vite loads the file of the mode it runs in — `npm run dev` reads `.env.development`, `npm run build` reads `.env.production` — and `src/environments/environment.ts` turns `VITE_API_URL` into the `apiUrl` the app calls. Commit both files once they hold real URLs.
 
 ### Check, Apply, and `--dry-run`
 
@@ -76,7 +85,7 @@ flowchart TD
     GoogleCreds --> Allow["App origin added to the allowlist"]
     GoogleSkip --> Allow
     Allow --> GateAsk{"Consents file?"}
-    GateAsk -->|No| Rewrite["apiUrl rewrite"]
+    GateAsk -->|No| Rewrite["VITE_API_URL rewrite"]
     GateAsk -->|Yes| Schema["Store the user schema"]
     Schema --> Meta["Attach it to users at _meta"]
     Meta --> Perm["Create the acceptance permission"]
@@ -87,7 +96,7 @@ flowchart TD
     Rewrite --> Done["Setup complete"]
 ```
 
-*Setup flow for both files: the accounts chain runs first, the consents file inserts its six gate steps before the rewrite, and the `apiUrl` rewrite runs last in every case.* The consents list filters `appPointsAtService` out of the reused base steps and re-appends it at the end, so a setup that stopped halfway leaves the "connect your service" screen rather than a sign-up page that fails.
+*Setup flow for both files: the accounts chain runs first, the consents file inserts its six gate steps before the rewrite, and the `VITE_API_URL` rewrite runs last in every case.* The consents list filters `appPointsAtService` out of the reused base steps and re-appends it at the end, so a setup that stopped halfway leaves the "connect your service" screen rather than a sign-up page that fails.
 
 ## Base Setup File: `ulabase.setup.ts`
 
@@ -151,7 +160,7 @@ Everything the setup writes comes from these values. There is no second configur
 
 5. **Origin Allowlist** — Adds the `APP_URL` to the service's allowed origins. Additive: never replaces existing origins, only adds missing ones (a service reached from localhost and a deployed app keeps both). Installs the `origin-allowlist` feature if not present.
 
-6. **App Points At Service** (`appPointsAtService`, exported) — Always last: rewrites only the `apiUrl` line in `src/environments/environment.ts` to the service URL from `admin.serviceToken(srvId)`. Comments and flags are untouched, the step fails with an explicit error if the file has no `apiUrl: '...'` line, and it is exported so a setup that extends this one can keep it last.
+6. **App Points At Service** (`appPointsAtService`, exported) — Always last: rewrites only the `VITE_API_URL` line of `.env.<env>` (the run's environment file — `.env.development` by default, `.env.production` with `--env production`) to the service URL from `admin.serviceToken(srvId)`. Comments and other variables are untouched, and the file is created with a short comment plus the line if it does not exist yet. It is exported so a setup that extends this one can keep it last.
 
 ## Consents Gate Setup: `ulabase.setup.consents.ts`
 
@@ -168,7 +177,7 @@ These versions appear in both the permission's `mergeRequest` and the guard rule
 
 ### Ordered Steps
 
-The consents list is the reused accounts steps minus `appPointsAtService`, then the six gate steps below, then `appPointsAtService` re-appended last.
+The consents list is the reused accounts steps minus `appPointsAtService`, then the six gate steps below, then `appPointsAtService` re-appended last. The gate itself is four server-side documents — the user schema, the acceptance permission, the token claims on the `auth` config, and the `consentsGate` rule — delivered as six steps because linking the schema to `/users` and installing the `guards` feature are separate operations.
 
 1. **User Schema** (`userConsentsSchema`) — Defines the user document shape with `latestConsents` and `consents` fields. Uses `_$date` BSON escaping for `acceptedAt`, which is a BSON date; declared as a plain string, every acceptance is rejected. `latestConsents`, `consents` and the team fields are **not** required — an invited user is written with no password and an empty profile, and a document is validated as it is inserted before the initial team is attached, so requiring them would reject every invitation and registration. `_id` and `roles` *are* required: on a `PUT /users/{id}` the id arrives in the path rather than the body, so a direct write is refused with `required key [_id] not found`, while registration through `/auth/register` sends a whole document and passes. The check does not merely ask whether a schema exists — it compares a canonical form of the stored schema against this one (sorted keys, store-added `_id`/`_etag`/`$schema`/`$id` dropped, `_$date` unescaped), so a service set up with an older version reports work outstanding and is rewritten.
 
@@ -228,7 +237,7 @@ Only Google has a credentials step in the setup files. The server's `oauth` togg
 
 1. Set the `APP_URL` environment variable (default `http://localhost:5173`; a trailing slash is stripped) and re-run `ulabase setup --srv <srvId>`.
 
-This updates `frontend-url` and `frontend-app-url` (email links and post-sign-in landing) and adds the new origin to the allowlist without removing the old one. It does not touch `apiUrl`, which is the service's own URL written by `appPointsAtService`.
+This updates `frontend-url` and `frontend-app-url` (email links and post-sign-in landing) and adds the new origin to the allowlist without removing the old one. It does not touch `VITE_API_URL`, which is the service's own URL written by `appPointsAtService`.
 
 ### Changing the App Name
 

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:80d01989c90eebd4932346949b0a6cb163a4e01ec217fd6a4d90ffc982a4818f",
+  "pageVersion": "sha256:7d33a02ac79e7a90f7445a2e4cb89af84b8f944227b8e565fb70fac862113cf7",
   "claims": [
     {
       "id": "claim_2d0ef3bdd0444d6a9bb49f8460c9ce39",
       "statement": "The ulabase CLI setup workflow is idempotent: each step checks current state before applying changes, so running it twice writes nothing.",
       "evidence": [
         {
-          "resource": "repo://README.md#L47-L49",
+          "resource": "repo://README.md#L66-L68",
           "version": "repo-lines-v1:sha256:d7c628afc98666eccf89b7a110c572db2bc293c146d8e22af8ff0eb70498e694:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI2YWM1ZjU2NWU1ZDYyYzg5N2M5MmVhZTFmNjkwMDRhZDgxNmQ2ZWE5NjdkM2IxOWZmODdkYjBmMjQxMmRjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE3MjM1NjFjZjVmNGIxMTYwZWE0NDA1Njc1YjM4YTZiNTVhMWRiNjdjOWRhNTU4MGE3Yzg0NDIyY2RiNjBhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRlMGQ4NmI2NmQ4Y2ViNDc0OTFkOWIwYTUyNjZmYTc5NDU4YWU2OTI3N2JmNmYwOTMyMjE0OWVhNjRmN2MxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZhM2I0NjQ5NmI2OGMyNWYzNTMyZGE5NDRjOWYzMTcyNTM5NjZiNzhmNjEzNGZhNzA2ZmMxYWM4ZWU1Y2JjZiJ9"
         },
         {
@@ -64,7 +64,7 @@
     },
     {
       "id": "claim_edf6f65f5be64150a2d540d6b4ce3535",
-      "statement": "ulabase.setup.consents.ts imports ulabase.setup.ts to reuse the base accounts setup steps, filtering out the exported appPointsAtService step and re-appending it last after the gate steps; in both files the apiUrl rewrite runs last so a half-finished setup leaves the 'connect your service' screen rather than a failing sign-up page.",
+      "statement": "ulabase.setup.consents.ts imports ulabase.setup.ts to reuse the base accounts setup steps, filtering out the exported appPointsAtService step and re-appending it last after the gate steps; in both files the VITE_API_URL rewrite of .env.<env> runs last so a half-finished setup leaves the 'connect your service' screen rather than a failing sign-up page.",
       "evidence": [
         {
           "resource": "repo://ulabase.setup.consents.ts#L187-L187",
@@ -75,12 +75,16 @@
           "version": "repo-lines-v1:sha256:c011d6f767f90ae328f4489a31b3d4df9de74bc20241ee3e18fe51a95e40db4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYwMDE3YTQ2NTYyNTA2OWY3YzIwNmQyZGJiZmU5OWU4ZmMyNjNhM2M4ZGU3NDEwZDNhNGYwMzk3MmEzMjk3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhMzE4YTIwMGQ3NzdmMDJhMDZlZGVjZGRiYmU2ZTFlMDcxZjNkMTJjMThlNmY4ZDNhZmEyODFlYTc5NTE2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGIwODZkNDY2M2FiYWJkYTlmMmZlMjNlZTg2MDIzZTE1NDIyZDA5ZTZjMjVlNTc4MGRkMzJkYTE3M2VhMjc2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVlMjZjZDkyMzY2ZjYwZDhlZDkyZDAyMzlmMDdmZWY3NGNhYzE0YWE2OWFkZGY5YzJjYzBkMTFlYjAwYTQ2MyJ9"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L230-L230",
-          "version": "repo-lines-v1:sha256:16a318a200d777f02a06edecddbbe6e1e071f3d12c18e6f8d3afa281ea79516e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhMzE4YTIwMGQ3NzdmMDJhMDZlZGVjZGRiYmU2ZTFlMDcxZjNkMTJjMThlNmY4ZDNhZmEyODFlYTc5NTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhMzE4YTIwMGQ3NzdmMDJhMDZlZGVjZGRiYmU2ZTFlMDcxZjNkMTJjMThlNmY4ZDNhZmEyODFlYTc5NTE2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzAxYjU0NWEwZGIxM2RiOTI3N2I3MzBlYTU1MDNhNTZlNjAzMDUzNWQxMjhlZmZkMzJjNjI2Mzc4MTgwYjAzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVlMjZjZDkyMzY2ZjYwZDhlZDkyZDAyMzlmMDdmZWY3NGNhYzE0YWE2OWFkZGY5YzJjYzBkMTFlYjAwYTQ2MyJ9"
+          "resource": "repo://ulabase.setup.consents.ts#L48-L48",
+          "version": "repo-lines-v1:sha256:cd59a9001bd0826f1c4af4c49aac5ed63485a0827c545cdecc9a7e138bfd03f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q1OWE5MDAxYmQwODI2ZjFjNGFmNGM0OWFhYzVlZDYzNDg1YTA4MjdjNTQ1Y2RlY2M5YTdlMTM4YmZkMDNmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q1OWE5MDAxYmQwODI2ZjFjNGFmNGM0OWFhYzVlZDYzNDg1YTA4MjdjNTQ1Y2RlY2M5YTdlMTM4YmZkMDNmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJlZWJiNjgzZTJmZTBlYjVlY2ZlNjViY2YwZmQ1ZDViZjM0YzE3YzU4NjNmMTg5MjQ4NDBiNzdjNTJmZDFlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMzZDcyZTBmZGE5ZDk4OTAxNDE1ZTBmYWE4NWJhNTU2ODVlZDg5NDVmNjFkZTZmNGI5MTVhYTU0NTA3YjEyNiJ9"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L96-L109",
-          "version": "repo-lines-v1:sha256:104cb5dbb4c88c18592d71b4dba2dd82646bc32b44e9bde01d3ae1c7aba6eae4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxOWMwN2VhMmQ1MDJmZDU1M2RlODM1YTgzNTdiNjExODlhMGQ2MTk4YTUzYTFkOWFjYTU4ZjYyODUwYzNjYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MThkNzQyM2JjYmMzMTAxZTcyNjdhNjc0OGRkMDc0NGVkNWFhYmU5ZGY4ZThjNzliMmU4YmYwMzdhYzcwNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOTc5Y2VkOGFiNTVjZTA1Yjg4ZjY3NGQxYmU1YjE5YWQ1YmNhNTE1YTIzMWY0MjgxODJiNmQwZmI0ZDZiMWIifQ"
+          "resource": "repo://ulabase.setup.ts#L104-L122",
+          "version": "repo-lines-v1:sha256:24c32fa16f5912b8a1c3d91ef5f39d0d475ca3cac777a3a12dcb1a1b75ec7d6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ODBhZGU3OGU4MmRkMDY5ZWM5MjIzYWQ1MjJjZDcxZjQ5NDcxNjBlYWZlNWU1ZDZmMzRiNTkzMTBkOWI1ZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZmE1YmM5ZjYxN2E0MzBlMWVlNGU4NzQyNWU3YmUwYTZlNzI3YjgzNjRkMmI4NTgzMjhkODQ3OThhMDhiMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOTc5Y2VkOGFiNTVjZTA1Yjg4ZjY3NGQxYmU1YjE5YWQ1YmNhNTE1YTIzMWY0MjgxODJiNmQwZmI0ZDZiMWIifQ"
+        },
+        {
+          "resource": "repo://ulabase.setup.ts#L243-L243",
+          "version": "repo-lines-v1:sha256:16a318a200d777f02a06edecddbbe6e1e071f3d12c18e6f8d3afa281ea79516e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhMzE4YTIwMGQ3NzdmMDJhMDZlZGVjZGRiYmU2ZTFlMDcxZjNkMTJjMThlNmY4ZDNhZmEyODFlYTc5NTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhMzE4YTIwMGQ3NzdmMDJhMDZlZGVjZGRiYmU2ZTFlMDcxZjNkMTJjMThlNmY4ZDNhZmEyODFlYTc5NTE2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzAxYjU0NWEwZGIxM2RiOTI3N2I3MzBlYTU1MDNhNTZlNjAzMDUzNWQxMjhlZmZkMzJjNjI2Mzc4MTgwYjAzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVlMjZjZDkyMzY2ZjYwZDhlZDkyZDAyMzlmMDdmZWY3NGNhYzE0YWE2OWFkZGY5YzJjYzBkMTFlYjAwYTQ2MyJ9"
         }
       ]
     },
@@ -109,7 +113,7 @@
       "statement": "Google OAuth credentials are only configured when oauthLogin is true and oauthProviders includes 'google'; credentials are read from environment variables only when not already stored.",
       "evidence": [
         {
-          "resource": "repo://ulabase.setup.ts#L164-L202",
+          "resource": "repo://ulabase.setup.ts#L177-L215",
           "version": "repo-lines-v1:sha256:7a42d20be64ddb20adda339b6c911f6137027bd3510c465b3b302fc9610743cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ODU4ODM2MjU4YmYzMzkyOWQwNjMwYWU0YWVkM2YwMTYyNGU1NzkxZWRhYzE2ZmVhZmE2ZWViMzUxN2I2MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMTFlMDg5MDA4OGYzMThmZTMzMGFiOGE2MThlYjRlOTI5NmNhN2RkYzA4NDY0NzFmM2I2ZTVkZjc2MWI4N2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYTlmMDA4ZDMxNjA1NzVjZTg2ZjE3MTYxMDMzOTNjMDg5MjE0N2IxMDc0YTZkNTg0MGFiMTNkZDQ0YjA3MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNGI2MTAwNDcwMTgxOTY3MDM0NTAzMTNkZTdjZmNkMDNhNjIxZTA4NTQ4YjVhMGI0M2JhZmE2M2ZkN2Y4ZTQifQ"
         }
       ]
@@ -119,7 +123,7 @@
       "statement": "The origin allowlist is additive: existing origins are preserved, new origins are appended.",
       "evidence": [
         {
-          "resource": "repo://ulabase.setup.ts#L204-L229",
+          "resource": "repo://ulabase.setup.ts#L217-L242",
           "version": "repo-lines-v1:sha256:02e148a3cd9ba8a81fd772379ba71fbe50c0d7ced5e2fc6f1b57f45931cd8d19:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMTJmNGFlYzkwYTBkNTcyMmUwZmIwNmEwODA2NGM2Mzk1NTNhZWExNzhjZTA3NTA0MWNhNmE3MWIyNjQ0NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZTZmY2RkNGQ3Mjc0ODdlOGI4ZDdhNDM3N2YwNjJjZDFiY2U1OTQ0NGQ2ZDczYWE4OGNhNTg0OGY5NGI0ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhOTQxNmNhOGRhZjhkY2IzZmE3MDQ5YTMyN2QyNjMzYjFkMWM1ZTQxNjU2OWM0MzJkNDA1MmZiM2YwNmY4NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMifQ"
         }
       ]
@@ -143,7 +147,7 @@
       "statement": "Google OAuth credential setup uses isRedacted() to detect already-stored secrets and only reads from environment variables when credentials are not already present.",
       "evidence": [
         {
-          "resource": "repo://ulabase.setup.ts#L190-L195",
+          "resource": "repo://ulabase.setup.ts#L203-L208",
           "version": "repo-lines-v1:sha256:5d9143ca6594759cebb1ba3a5f6c8918860a67018004046a47cc04d38160c000:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc3MmY1OWQwZTYyMjJhYTZmYjgyZjVkNDUzNWRiZmMwODcxODUxNDZjYjc2OGUzZDA4ZDU1ZmFiMzllZmQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ1ODlmZDc5YmUzMTMxYjFiMTM3NzEyM2FiYWZiMzlhYjYxNWU0MTExYjZkNTVjYjQ1MTgyZDdlMzQwMjNhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQxZTU4MmQ4ZmMyZmRjY2YwNTgzNjdjNWEwN2RjMDE0MDMyZTE1MmU3NzE1ZmZkMDg3MjhmYTRiNDdkODA4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGNlYTc5NjAzNjNkMTIxOWM1NDZlYzY0ODU1NzhlOWRmZTNkNjgyMzY2NTY3NWVhYjEwNjM0NjM5NWYyMDBhMyJ9"
         },
         {
@@ -154,14 +158,14 @@
     },
     {
       "id": "claim_a8fe006220d54b57b27c626a188a76ab",
-      "statement": "The setup decision tree runs the base accounts chain first (accounts feature install, branding name, accounts configuration derived from environment.ts, optional Google OAuth credentials, origin allowlist), then inserts the consents file's six gate steps (user schema, /users _meta jsonSchema attachment, acceptance permission, token claims, guards install, gate rule) before the apiUrl rewrite; the exported appPointsAtService step runs last in both files, so a half-finished setup leaves the 'connect your service' screen rather than a failing sign-up page.",
+      "statement": "The setup decision tree runs the base accounts chain first (accounts feature install, branding name, accounts configuration derived from environment.ts, optional Google OAuth credentials, origin allowlist), then inserts the consents file's six gate steps (user schema, /users _meta jsonSchema attachment, acceptance permission, token claims, guards install, gate rule) before the VITE_API_URL rewrite of .env.<env>; the exported appPointsAtService step runs last in both files, so a half-finished setup leaves the 'connect your service' screen rather than a failing sign-up page.",
       "evidence": [
         {
           "resource": "repo://ulabase.setup.consents.ts#L183-L321",
           "version": "repo-lines-v1:sha256:619a44c193eecb68e8113d1acfb71201467f521093d28546b07ca2231c2203af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiYmRhYTUxODcwMDViMjQ0YTM4NzJmNGM5Yjk2NmViMTZmNWNhZDEyZjY3N2VhNGU1YTczOTUwOWJjNGM4NmE3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1NWUyNmNkOTIzNjZmNjBkOGVkOTJkMDIzOWYwN2ZlZjc0Y2FjMTRhYTY5YWRkZjljMmNjMGQxMWViMDBhNDYzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0YzJjNzYxYzBhMjIyMWFhNzljNzA1OTY2NWQ1ZGMyNzg1MWNkOTNiYWY1ODg3ZDBmM2M2NzAyYjZiZmZhYjFhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L111-L231",
+          "resource": "repo://ulabase.setup.ts#L124-L244",
           "version": "repo-lines-v1:sha256:4323fdc6ce1d6db60347e105ceecb8295025128c1420a1f7a5b1b0b2a8650749:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNjIxODg0ZTc0ZDY2NDZlMDlkZTY4YzYyOWNjNmIzZmZmYWZjZTJiMjcxNjAxMzZkOTM4MGViMjJhMjg2ZWI0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1NWUyNmNkOTIzNjZmNjBkOGVkOTJkMDIzOWYwN2ZlZjc0Y2FjMTRhYTY5YWRkZjljMmNjMGQxMWViMDBhNDYzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMzgzYWMxOTk4YWQ4ODI4ODQ1YzcwZWRmZjlkMjVmY2M3ODk1N2Y1NTMwYTc5ODM4ZDUxODRhMWUxNzBmZTQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
@@ -181,32 +185,36 @@
       "statement": "A different, retired tool of the same name 'ulabase' may be first in PATH, causing unexpected behavior; type -a ulabase shows both.",
       "evidence": [
         {
-          "resource": "repo://README.md#L107-L107",
+          "resource": "repo://README.md#L139-L139",
           "version": "repo-lines-v1:sha256:154b7911c8402faa7e8653a16d6b85513f62dbc3a057cc0d583cf3025c465677:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU0Yjc5MTFjODQwMmZhYTdlODY1M2ExNmQ2Yjg1NTEzZjYyZGJjM2EwNTdjYzBkNTgzY2YzMDI1YzQ2NTY3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU0Yjc5MTFjODQwMmZhYTdlODY1M2ExNmQ2Yjg1NTEzZjYyZGJjM2EwNTdjYzBkNTgzY2YzMDI1YzQ2NTY3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RlOTExYTIxNzcwNjU4YjMzMTIwNzc4Mzc5YTgwYTY5ZmQwNzQ2YTliOGJiNjhiM2Q3NGYyYTMxOGNjZTEyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNjZWVlOWNlZjE2MGVjMTFhN2Y3MjYyZjAyNjIyZjYzMjUyODJjMWRhMGM5MGY1YzY5MTkyZDVkYTRmNjc5MSJ9"
         }
       ]
     },
     {
       "id": "claim_add959d4e88a4b77a61de717cb9281a0",
-      "statement": "The ulabase CLI can be installed globally with npm install -g ulabase or as a dev dependency with npm i -D @ulabase/cli; the starter pins @ulabase/cli at ^0.14.0 in package.json.",
+      "statement": "The ulabase CLI can be installed globally with npm install -g ulabase (as shown in the README) or as a dev dependency with npm i -D @ulabase/cli (documented in the setup file header); the starter pins @ulabase/cli at ^0.16.0 in package.json.",
       "evidence": [
         {
-          "resource": "repo://README.md#L39-L39",
+          "resource": "repo://README.md#L56-L56",
           "version": "repo-lines-v1:sha256:8821e6f01406d62f9c82eaa4996b1285c03872212da58efb27eea2442e17e47a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODgyMWU2ZjAxNDA2ZDYyZjljODJlYWE0OTk2YjEyODVjMDM4NzIyMTJkYTU4ZWZiMjdlZWEyNDQyZTE3ZTQ3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODgyMWU2ZjAxNDA2ZDYyZjljODJlYWE0OTk2YjEyODVjMDM4NzIyMTJkYTU4ZWZiMjdlZWEyNDQyZTE3ZTQ3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NiNmI2ODM4ZDk2NGY3MGQ5M2FjYjY4NzJiYmJiNGZmZjQyMTRhMWQ0NDE4OWNhYzhjMTY3YTUyNGE4M2VlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMThiMGYxMDg3YTU2NTVlODVhNTI4NjQyYWZhYTNjZjNiOWIyZWFmYzRmZmFiMDVmMmQ0MDUyM2JkYjQ2MzQ5OSJ9"
         },
         {
           "resource": "repo://package.json#L21-L21",
-          "version": "repo-lines-v1:sha256:a5c186c54908094888052ece13f495160a7f2fea6e448598633142fdc3d1210e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVjMTg2YzU0OTA4MDk0ODg4MDUyZWNlMTNmNDk1MTYwYTdmMmZlYTZlNDQ4NTk4NjMzMTQyZmRjM2QxMjEwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVjMTg2YzU0OTA4MDk0ODg4MDUyZWNlMTNmNDk1MTYwYTdmMmZlYTZlNDQ4NTk4NjMzMTQyZmRjM2QxMjEwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQzNWM3ZGE5NmJmOGNjMWNlMmYyNmViMDJlYWUxNGIwN2JiOTE0MmViNjUzZWNkNTMxMjVkNDAwZjUwNGYyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjg2NzA0MTE5YjA2ODQ1N2Y1MWM4YTBkYmQ0MGJhYWRiZjUxYWY4MzNjZmU1MzMxZjlkMTA1OThjOTg2ZDAwNiJ9"
+          "version": "repo-lines-v1:sha256:f4fbf6fe20f0a0064ab394b97b722a557aa8950fef452bbf410a784e35e076f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRmYmY2ZmUyMGYwYTAwNjRhYjM5NGI5N2I3MjJhNTU3YWE4OTUwZmVmNDUyYmJmNDEwYTc4NGUzNWUwNzZmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRmYmY2ZmUyMGYwYTAwNjRhYjM5NGI5N2I3MjJhNTU3YWE4OTUwZmVmNDUyYmJmNDEwYTc4NGUzNWUwNzZmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWIwODQyNDlkZjNmNzNlNWY2MmZhYzdlYzJhMTA1MGM0NjM1NWQzMjNmMmJjODY1ZjFiNTI0ZGJiZWY2NjBjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ZDc0M2I0MGU2NTY4NDRiYmFlYzkxNzZlYmMxMDRhOGY1YmZmOWRjYmUzNTA0MmU4NWNlYzNiMGVkOTc5OCJ9"
+        },
+        {
+          "resource": "repo://ulabase.setup.ts#L4-L4",
+          "version": "repo-lines-v1:sha256:851c022861d7cb9d2d4ae97f96ad85c437607dbc1ffd3f7670c6fa6a82fdb327:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxYzAyMjg2MWQ3Y2I5ZDJkNGFlOTdmOTZhZDg1YzQzNzYwN2RiYzFmZmQzZjc2NzBjNmZhNmE4MmZkYjMyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxYzAyMjg2MWQ3Y2I5ZDJkNGFlOTdmOTZhZDg1YzQzNzYwN2RiYzFmZmQzZjc2NzBjNmZhNmE4MmZkYjMyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI5OTUxODA5YjY0YmE2MWY4M2FlN2ZiYjkwMzFkNzA5ZTQzNzhhZWQwYjhlYmJkZGJhNGU2NDc4MjkzYmIyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM4YTA1YzAyZDIzZjFiN2RjNWM1MTYyY2U0NDEzMDdkMGRjM2EyZWRlMzYwZTU1NDM0MDU0YjNiNjU2ZGJlZSJ9"
         }
       ]
     },
     {
       "id": "claim_c4fa4b217c0c4942a570598f4f47a4c8",
-      "statement": "The exported appPointsAtService step rewrites only the apiUrl line in src/environments/environment.ts to the service URL from admin.serviceToken(srvId), failing with an explicit error if the file has no apiUrl: '...' line; comments and feature flags are left untouched.",
+      "statement": "The exported appPointsAtService step rewrites only the VITE_API_URL line of the run's .env.<env> file to the service URL from admin.serviceToken(srvId); if the file does not exist it is created with a short comment plus the line, and comments and other variables are left untouched.",
       "evidence": [
         {
-          "resource": "repo://ulabase.setup.ts#L96-L109",
-          "version": "repo-lines-v1:sha256:104cb5dbb4c88c18592d71b4dba2dd82646bc32b44e9bde01d3ae1c7aba6eae4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxOWMwN2VhMmQ1MDJmZDU1M2RlODM1YTgzNTdiNjExODlhMGQ2MTk4YTUzYTFkOWFjYTU4ZjYyODUwYzNjYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MThkNzQyM2JjYmMzMTAxZTcyNjdhNjc0OGRkMDc0NGVkNWFhYmU5ZGY4ZThjNzliMmU4YmYwMzdhYzcwNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOTc5Y2VkOGFiNTVjZTA1Yjg4ZjY3NGQxYmU1YjE5YWQ1YmNhNTE1YTIzMWY0MjgxODJiNmQwZmI0ZDZiMWIifQ"
+          "resource": "repo://ulabase.setup.ts#L104-L122",
+          "version": "repo-lines-v1:sha256:24c32fa16f5912b8a1c3d91ef5f39d0d475ca3cac777a3a12dcb1a1b75ec7d6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ODBhZGU3OGU4MmRkMDY5ZWM5MjIzYWQ1MjJjZDcxZjQ5NDcxNjBlYWZlNWU1ZDZmMzRiNTkzMTBkOWI1ZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZmE1YmM5ZjYxN2E0MzBlMWVlNGU4NzQyNWU3YmUwYTZlNzI3YjgzNjRkMmI4NTgzMjhkODQ3OThhMDhiMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOTc5Y2VkOGFiNTVjZTA1Yjg4ZjY3NGQxYmU1YjE5YWQ1YmNhNTE1YTIzMWY0MjgxODJiNmQwZmI0ZDZiMWIifQ"
         }
       ]
     },
@@ -345,15 +353,15 @@
       "statement": "APP_URL (default http://localhost:5173, trailing slash stripped) is written to accounts frontend-url and frontend-app-url and added additively to the origin allowlist, and APP_NAME (default 'Ulabase Starter') is written to branding.name; both are read-modify-write updates that preserve other console-set values.",
       "evidence": [
         {
-          "resource": "repo://ulabase.setup.ts#L120-L128",
+          "resource": "repo://ulabase.setup.ts#L133-L141",
           "version": "repo-lines-v1:sha256:81560a63f13d0710002ca3a4b27357414b50d730b7a092d3f3c0b592fb73678b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIyMTMwMTdkYjMwNTJkM2Q2YjQ3MWU3YmE5ODQyOGM3YzUzMzUyZGQ2OTI1MTMwNzljZjdhYTQ2M2IzZDMyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZkNTNmYjRiZDEyNDM2N2Y5MGM3ZTdkNTUyMzJjNTdmYWFjZDg5MWFmOWU0NDkwYTgwNTc5MDY4Zjk1OTA4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRiOTc4ZDBhNDA2YzVjYjljMGFhZGUxMmVjYzNhYjRjZmZjM2EzOTJlNDEzYjFjMDljYjQxNzFmMzViZDE1YyJ9"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L147-L157",
+          "resource": "repo://ulabase.setup.ts#L160-L170",
           "version": "repo-lines-v1:sha256:e8052d4b8b6c0d9a66de2bcce6a236a9452cb40cc3fe1b5e03a79cd6a8565bfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YjE0ZmVlMDYwYTFhY2QyZDdlYjAzNzg5ZDdkODY0ZGFmYzQ2ZWY1ZDJhNWIxYjI0NDVhNTVjZjBmYzU1ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiYzI2MDYwODk3MDI3Nzc2ZGY5YWY2MzM1M2MyMzI5ZWViNmUwMDFhYjkwYmRmN2I0NzgwMzhmOGFmZjc3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiMDg2ZDQ2NjNhYmFiZGE5ZjJmZTIzZWU4NjAyM2UxNTQyMmQwOWU2YzI1ZTU3ODBkZDMyZGExNzNlYTI3NjIifQ"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L204-L228",
+          "resource": "repo://ulabase.setup.ts#L217-L241",
           "version": "repo-lines-v1:sha256:b46c634fbced01ea3da115b7b689c7ad1878af364b3728b11e38bf93be2eacfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMTJmNGFlYzkwYTBkNTcyMmUwZmIwNmEwODA2NGM2Mzk1NTNhZWExNzhjZTA3NTA0MWNhNmE3MWIyNjQ0NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhOTQxNmNhOGRhZjhkY2IzZmE3MDQ5YTMyN2QyNjMzYjFkMWM1ZTQxNjU2OWM0MzJkNDA1MmZiM2YwNmY4NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZjJmZWIxMjUwOTA0Y2VlZTFkNjU5YjllYzlkMjcyZWJkZjgzMjMyNTkzOGY3N2I4Yjg4YjU3YjMwN2UwZDYifQ"
         },
         {
@@ -361,10 +369,32 @@
           "version": "repo-lines-v1:sha256:36cfa5bf4da0a61ccf696aff00bf31fb72c0c6ed06b092a178734f1adc716c86:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMwNzVlZjE0M2U3ZWZkZTA5YWJjOWVlMzA4MjZhN2QyN2Q0YWI0ZmQzNDRjNzZjNDNhODRiMWU3ZjJmNzRhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNkZTY4ZGEyOGMwNTFmZTRkMGVlY2I1MDEyZDI4OTRkZDdlM2I3NDdmZTYyMzI3YjBjM2Y1ZDY0ZmEyN2MxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI1MGZkODQ2YzBiY2RjZGNmZjYwZDQ0YThiZTJhMTRiMjYzOGRiOTU0ZDgwNmZmYjQ1YWRjNDZiMGQxMTdkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzU4Y2ZkNDU4Yzg4N2VkMzY3MjZiYTZjMTNlM2U3YzFmZWFhY2JkOGJiZjQyNTJjYzBkMDNkZmYwZjJkMTRlMyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_2ba710bb23a74ef981396e6743044e8c",
+      "statement": "Each setup run targets one environment file: ulabase setup --srv <id> writes .env.development and ulabase setup --srv <id> --env production writes .env.production, resolved relative to the setup file; a CLI without --env defaults to development. An empty VITE_API_URL shows the app's 'configure your service' screen, and Vite loads the file of the mode it runs in so environment.ts turns VITE_API_URL into the apiUrl the app calls.",
+      "evidence": [
+        {
+          "resource": "repo://.env.development#L1-L4",
+          "version": "repo-lines-v1:sha256:7b095ce9e7e95ee1989ed2c88f7ccccda7237c4f07c7abe44e6b7a4f59afd194:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA3ZGUwYmQ2MDQ3MmY4ZTM2MmU1YTg0MzIyODAyNDlhOGFmZmNiMDQzYjk1NTM3ZmUwYjc0YzdiNmU4OGQ5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkxNTE5OTRmNmYxNWFmNjA3YmI2ZjA2OTkxOGJiMjYyZGQwZTJmMmYwMTA1MjBhODhlMjljNjFhZTVmMzA0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.env.production#L1-L4",
+          "version": "repo-lines-v1:sha256:f7d2758c7b447efd7a99c0cce7251cd53f57a289e2c32ecf7a16cbe6247b2e91:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNjNjMyZDU0YzBlYjFhYzkzOWU0ODgxZjhmMDNmYWYxM2E3NzExN2Q2ZTU4ZGFhMTY4ZWExNzE5MzM5MzE0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkxNTE5OTRmNmYxNWFmNjA3YmI2ZjA2OTkxOGJiMjYyZGQwZTJmMmYwMTA1MjBhODhlMjljNjFhZTVmMzA0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/environments/environment.ts#L6-L12",
+          "version": "repo-lines-v1:sha256:0484862188f3ba1ed68b670fee198b41e0dee5c80cf606d074a019cf229c0d21:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRkMGIwNzM2YTFhNTNkNmFjZWEwMTI0M2MxMTIxMWU4M2Y0YTM1N2U1ZTZkMTIxNDc0ZDU1ZmYxNTU3ZGQxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzNlZTE2YzQwOTc4YTUzNTdhZTRhNzVhMGI1ZDYwZjgxZDljODU3M2QwYWQ5MjMxN2E1YTc2ZjA2YjQ2ZjQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzcyMmJjYTNjOGRiMjQ2NTAyOGY4YTRiODI3OTRmNjA0NThiZjMyNDI4NDNiYWQzN2YyODBjMzI5NjNhMWZmMCJ9"
+        },
+        {
+          "resource": "repo://ulabase.setup.ts#L83-L94",
+          "version": "repo-lines-v1:sha256:df2decedb8029ade5d6bb5004407440c7569bfb81c9cbe213d1936509291bf60:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4Mzg3MjFjMGIzY2ViZGFmNmZlY2QxNGJjOTk3MjRjYzBiOWY3ZGY2NDIxMDRhMDgyZmJhYjdmNTdlMjMxODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMmIyNmQ0ODQzZWEzODVjMDcyM2Y4OTYxODNiYzYzYTJlMzM5YzViNDk1MzYyMDM3NWNlOTkxOGZkMTM0ZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZWNhOWFmY2U1ZjIwMzVkOTdjYjgwNGEwNjI4MmE0YTEyMjM5ZWM1YTI0YWJiNmFlZmVlNzAzZTQ4YjhjODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZjRhMjc5MDVlMDYyNGVhNjMwMGNiMDMyZjlhZDZkNzQ2YmJmNjA3YTFhYzkyNWZkZDZkYzIwMGNhYTBmYTMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-10T15:39:31.005Z"
+    "at": "2026-11-28T16:15:16.279Z"
   }
 }

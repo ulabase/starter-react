@@ -1,11 +1,16 @@
 ---
 type: Guide
 title: Testing Guidance
-description: Vitest setup, quiet-validation habits, test targets by priority, and specific test case guidance for the consents gate and auth flows. Defines the app-versus-server testing boundary — what client tests cover versus what setup check/apply already validates.
-tags: [testing, vitest, guidance, consents, auth]
+description: How to verify changes safely in this repo — the real test posture (vitest is wired but the repo ships no test files), a compact manual matrix for the risky seams, invariants to preserve when editing routes or setup, and the app-versus-server testing boundary.
+tags: [testing, vitest, manual-verification, invariants, consents, auth, feature-flags]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-28T16:15:16.279Z
 sources:
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
+  - id: openwiki-source-54631e6ebf1d3b815c4a5eed
+    resource: repo://src/App.tsx
   - id: openwiki-source-a3fd7ec517783a7d5d8842d0
     resource: repo://src/consents-signal.ts
   - id: openwiki-source-9674080b0675d512256b80bc
@@ -30,6 +35,8 @@ sources:
     resource: repo://src/pages/invitations/accept/Accept.tsx
   - id: openwiki-source-e31f18ccf81f23fb0b5d1a06
     resource: repo://src/pages/teams/detail/TeamDetail.tsx
+  - id: openwiki-source-99507e9e04f5f6ea89671cc7
+    resource: repo://src/pages/welcome/Welcome.tsx
   - id: openwiki-source-07aa4341cebe71bfc8fd2890
     resource: repo://src/routes.tsx
   - id: openwiki-source-c1d5327fe44e08cda82fcf83
@@ -38,114 +45,47 @@ sources:
     resource: repo://ulabase.setup.ts
   - id: openwiki-source-5e1b077422a94ae165e88e4e
     resource: repo://vite.config.ts
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-19T17:44:44.189Z
-generated: { by: "openwiki/0.9.0", at: "2026-11-19T17:44:44.189Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
 ---
 
 # Testing Guidance
 
-## Current Status
+## Test posture
 
-**No test files exist yet.** Vitest is configured as a dependency (`^2.0.0` in `devDependencies`) and the `npm test` script runs `vitest`, but there are no `.test.ts` or `.spec.ts` files in the repository.
+`npm test` runs `vitest` (see `package.json`), and `vite.config.ts` provides the default Vite/Vitest pipeline. **No `*.test.*` or `*spec*` files exist in the repository.** Vitest is ready but unused.
 
-## Vitest Setup
+Verification is therefore **manual**: run the dev server against a real Ulabase service (or a dry-run-checked one), exercise the flows below, and rely on the setup files' own check/apply idempotency for the service side (`ulabase setup --dry-run`).
 
-Vitest is already configured:
-
-```json
-// package.json
-{
-  "scripts": {
-    "test": "vitest"
-  },
-  "devDependencies": {
-    "vitest": "^2.0.0"
-  }
-}
+```bash
+npm test          # watch mode (Vitest default) — currently finds zero tests
+npm test -- --run # single run
+npm run dev       # the manual harness
 ```
 
-The Vite config (`vite.config.ts`) is minimal — Vitest uses it automatically. No additional Vitest config file is needed to start.
+## Invariants a change must not break
 
-## Recommended Test Strategy
+These are structural guarantees that are easy to violate in a one-file edit. Re-check them after any change to `App.tsx`, `routes.tsx`, `ConsentsGate.tsx`, `environment.ts`, or either setup file.
 
-### Unit Tests: Utilities
-
-The simplest targets for initial tests:
-
-| File | What to Test |
-|------|-------------|
-| `src/just-signed-up.ts` | `setJustSignedUp(true)` → `isJustSignedUp()` returns `true`; reset to `false` returns `false` |
-| `src/oauth-url.ts` | `oauthUrl('google')` returns the correct URL pattern |
-| `src/consents-signal.ts` | `setBlocked(true)` → `isBlocked()` returns `true`; subscribe/unsubscribe lifecycle; `consentsOnError` with 451 sets blocked, other statuses do not |
-
-### Component Tests: Auth Pages
-
-Auth pages have the most logic (form validation, error handling, loading states). Use Vitest + `@testing-library/react`:
-
-| Component | Key Test Cases |
+| Invariant | Why it matters |
 |-----------|---------------|
-| `Login` | Renders email/password fields; shows validation errors on blur; handles 401 with "Invalid email or password."; calls `auth.login` on submit and navigates to `/`; shows OAuth buttons when `oauthLogin` is enabled; maps the `error` search param through `ERROR_MESSAGES` — `invalid_token` ("This link is invalid or has expired.") and `token_expired`, whose message directs the user to "Forgot password?" to get a new link that also verifies the email |
-| `Signup` | Form validation (first/last name, email, password min 8 chars); calls `auth.register()`; shows "Check your email" confirmation on success; handles 409 duplicate email; shows OAuth buttons when enabled |
-| `Verify` | Missing `email`/`token` params → "Invalid link" screen; `error` param → "Verification failed" screen pointing at "Forgot password?" to get a new link that also verifies the account; otherwise calls `auth.verify(email, token)` and redirects to the returned URL |
-| `Accept` | Served at two paths, `/auth/activate` (new user) and `/invitations/accept` (existing user), both unguarded; missing params → error; new user flow → password form; existing user flow → login + accept; 404 → expired message |
-| `ForgotPassword` | Submits email; shows success message |
-| `ResetPassword` | Validates token from URL; submits new password |
+| **`ConsentsGate` stays above the router** (`App.tsx` wraps `useRoutes` output) | A blocked user has no session — `/users/me` is refused with 451 — so `AuthGuard` would bounce them to login and they would never reach the overlay. The gate must be outside every guard. |
+| **`Accept` stays unguarded on both paths** (`auth/activate` and `invitations/accept`) | The invitee may be signed out or have no account yet. Wrapping either path in `PublicGuard` or `AuthGuard` breaks activation for new users. |
+| **`environment.ts` remains the single flags source** for both the app and `ulabase.setup.ts` | The setup file imports the same module to derive server toggles. Two copies of the flags will drift; the symptom is a 403 on a button the app rendered. |
+| **`appPointsAtService` stays the last setup step** in both setup files | The app is pointed at the service only once everything else is in place. A setup that stopped halfway must leave the "connect your service" screen, not a sign-up page that fails. The consents variant filters it out of the reused base steps and re-appends it at the end for exactly this reason. |
 
-### Component Tests: Team Detail
+## Manual verification matrix
 
-`src/pages/teams/detail/TeamDetail.tsx` owns the invitation resend UX. Test the cooldown behavior against a frozen clock:
+Run these after any change to routes, feature flags, auth pages, or the consents gate.
 
-| Behavior | Key Test Cases |
-|----------|---------------|
-| Resend cooldown | When the invitation list is loaded, `withLastSends` seeds `resendCooldownsRef` from each pending invitation's last send; `Resend` is disabled until `RESEND_COOLDOWN_MS` (5 minutes) has elapsed |
-| Countdown label | While the cooldown is active the button reads `Wait …` with the remaining minutes (`resendCooldownLeft`), not `Resend` |
-| Refused resend | When `auth.resendInvite()` fails, the service's reason (too many for this invitation, or too soon) is shown via `resendError`; on success the cooldown restarts from the send time |
+| Seam | How to exercise | What must hold |
+|------|----------------|----------------|
+| **Feature flags remove routes and links together** | Set `passwordReset: false` in `src/environments/environment.ts`, run the dev server, visit `/auth/login`. Repeat with `emailRegistration`/`oauthLogin` off and with `teamInvitations` off. | `/auth/forgot-password` is unregistered **and** the "Forgot password?" link on Login disappears with it. With registration off, `/auth/signup` is unregistered and the "Sign up" / "Create an account" links on Welcome and Login are gone. With `teamInvitations` off, both `auth/activate` and `invitations/accept` are unregistered. The UI never offers a button for a route that does not exist. |
+| **Invitation page on both paths** | Open `/auth/activate?email=…&token=…` (new-user link) and `/invitations/accept?email=…&token=…` (existing-user link), signed out. | Both render the same `Accept` component with no guard. Missing params → "Invalid invitation link". 404 → "This invitation is invalid or has expired." New user sees a password form (`auth.activate`); existing user sees login + accept (`auth.login` then `auth.acceptInvite`). |
+| **Fragment-token login landing** | Complete a sign-in or OAuth redirect that returns `#access_token=…` in the URL fragment. | `App.tsx` `consumeFragmentToken()` picks up `access_token`, calls `setToken` + `scheduleRefresh`, then strips the fragment via `history.replaceState`. The `flow=signup` query param sets the just-signed-up flag and is also stripped. |
+| **ConsentsGate fires on 451 before AuthGuard can bounce** | With the consents gate installed on the service, sign in as a user who has not accepted the current terms. | The first request (session restore, `/users/me`) returns 451. `consentsOnError` sets the blocked flag. `ConsentsGate` — sitting above the router — shows the overlay. An `AuthGuard`-protected page is never reached and never redirects to login. |
+| **Setup re-runs change nothing when already configured** | `ulabase setup --srv <srvid> --dry-run` (add `--file ulabase.setup.consents.ts` for the gate variant) against a service that is already set up. | Every step reports satisfied; a non-dry re-run writes nothing. `--dry-run` is the honest answer to "what is this service missing?". |
 
-### Component Tests: Consents Gate
-
-Test the consents gate overlay and its integration with the signal system:
-
-| Component | Key Test Cases |
-|-----------|---------------|
-| `ConsentsGate` | Overlay renders when blocked; checkboxes gate accept button; `acceptConsents()` call flow; post-consent navigation for `/auth` paths; sign-out clears blocked state |
-
-Detailed test scenarios for `ConsentsGate`:
-
-1. **Overlay rendering**: When `isBlocked()` returns `true`, the overlay replaces children with a blocking dialog
-2. **Checkbox gating**: "I accept" button is disabled until both Terms of Service and Privacy Policy checkboxes are checked
-3. **Acceptance flow**: Clicking "I accept" calls `auth.acceptConsents()`, then `auth.checkSession()`, then `setBlocked(false)`
-4. **Post-consent navigation for `/auth` paths**: When the current path starts with `/auth`, acceptance navigates to `/` instead of calling `checkSession()`
-5. **Error handling**: If `auth.acceptConsents()` throws, shows "We could not record your acceptance" error message
-6. **Sign-out flow**: Clicking "Sign out" clears blocked flag and calls `auth.logout()`
-7. **Busy state**: During acceptance, button shows "Saving…" and is disabled
-
-### Integration Tests: Routing
-
-Test that routes are gated and registered exactly as `routes.tsx` defines them:
-
-- Unauthenticated user visiting `/home` → redirected to `/auth/login` (via `AuthGuard`, which wraps the `/` shell that owns the `home` child)
-- Authenticated user visiting `/auth/login` → redirected to `/` (via `PublicGuard`)
-- Feature flag `passwordReset: false` → `/auth/forgot-password` route not registered
-- Feature flag `teamInvitations` registers two routes, `auth/activate` and `invitations/accept`, both rendering `<Accept />` unguarded (no `PublicGuard` or `AuthGuard`), and turning the flag off removes both
-- Catch-all `'*'` renders `<Home />`
-
-### The App-Versus-Server Testing Boundary
-
-App tests cover the behavior the client owns: routing, feature-flag-driven route registration, auth-page flows, and consents overlay behavior. Server-side Guards rule condition, permission predicate and `mergeRequest` semantics, and JWT claim configuration are owned by `ulabase.setup.consents.ts` (with the accounts half in `ulabase.setup.ts`) and their idempotent check/apply steps — not by client tests. Re-verify against both setup files when this boundary is in doubt: each declares every service-side rule and permission as a `check`/`apply` step, so `ulabase setup --dry-run` is the validation for that half, not vitest.
-
-The consents split is explicit in the source: `consents-signal.ts` and `ConsentsGate.tsx` state nothing about consent versions — the server stamps them in the permission's `mergeRequest` and compares them in the Guards rule. Client tests therefore prove overlay and signal behavior; they cannot prove that acceptance is stamped with the versions the rule demands.
-
-### What to Avoid
-
-- Don't test `@ulabase/kit-react` internals (covered by kit tests)
-- Don't snapshot-test disposable skin CSS — the starter is designed to be reskinned
-- Don't test Ulabase service-side Guards rule or permission logic (covered by service and setup idempotency — see the boundary above)
-
-## Consents Flow Testing
-
-The consents gate is a critical user flow that requires coordinated testing between the signal module and the UI component.
+## The consents flow
 
 ```mermaid
 sequenceDiagram
@@ -161,12 +101,12 @@ sequenceDiagram
     Signal->>Signal: setBlocked(true)
     Signal-->>Gate: listener(true)
     Gate->>Gate: Show overlay with checkboxes
-    
+
     Note over Gate: User checks both boxes and clicks accept
-    
+
     Gate->>Auth: acceptConsents()
     Auth-->>Gate: success
-    
+
     alt Current path starts with /auth
         Gate->>App: window.location.assign("/")
     else Other paths
@@ -178,109 +118,82 @@ sequenceDiagram
     end
 ```
 
-The consents flow: 451 errors trigger the blocked signal, which shows the overlay; acceptance either navigates to home (for auth pages) or restores the session and hides the overlay.
+*The consents flow: 451 triggers the blocked signal, the overlay appears; acceptance either navigates home (for `/auth` paths) or restores the session and hides the overlay.*
 
-### Signal Module Tests (`src/consents-signal.ts`)
+## App-versus-server testing boundary
 
-Test the pub/sub mechanism that translates 451 errors into blocked state:
+App tests cover the behavior the client owns: routing, feature-flag-driven route registration, auth-page flows, and consents overlay behavior. Server-side Guards rule condition, permission predicate and `mergeRequest` semantics, and JWT claim configuration are owned by `ulabase.setup.consents.ts` (with the accounts half in `ulabase.setup.ts`) and their idempotent check/apply steps — `ulabase setup --dry-run`, not vitest, validates that half.
 
-```typescript
-// Test setBlocked and isBlocked
-it('setBlocked(true) makes isBlocked() return true', () => {
-  setBlocked(false);
-  expect(isBlocked()).toBe(false);
-  setBlocked(true);
-  expect(isBlocked()).toBe(true);
-});
+The consents split is explicit: `consents-signal.ts` and `ConsentsGate.tsx` state nothing about consent versions — the server stamps them in the permission's `mergeRequest` and compares them in the Guards rule. Client tests prove overlay and signal behavior; they cannot prove that acceptance is stamped with the versions the rule demands.
 
-// Test subscribe/unsubscribe lifecycle
-it('subscribe receives state changes and unsubscribe stops them', () => {
-  const listener = vi.fn();
-  const unsubscribe = subscribe(listener);
-  
-  setBlocked(true);
-  expect(listener).toHaveBeenCalledWith(true);
-  
-  unsubscribe();
-  setBlocked(false);
-  expect(listener).toHaveBeenCalledTimes(1); // No second call
-});
+### What to avoid
 
-// Test consentsOnError only responds to 451
-it('consentsOnError sets blocked only for 451 status', () => {
-  setBlocked(false);
-  
-  consentsOnError({ status: 451, message: 'Unavailable' } as ApiError);
-  expect(isBlocked()).toBe(true);
-  
-  setBlocked(false);
-  consentsOnError({ status: 401, message: 'Unauthorized' } as ApiError);
-  expect(isBlocked()).toBe(false);
-});
-```
+- Don't test `@ulabase/kit-react` internals (covered by kit tests).
+- Don't snapshot-test disposable skin CSS — the starter is designed to be reskinned.
+- Don't test Ulabase service-side Guards rule or permission logic (covered by service and setup idempotency).
 
-### Component Tests (`src/ConsentsGate.tsx`)
+## Recommended test targets (when tests are added)
 
-Test the overlay UI and its interaction with the auth system:
+Create files alongside sources using `.test.ts` / `.test.tsx`.
 
-1. **Mount behavior**: Component subscribes to `consents-signal` on mount
-2. **Blocked state**: When blocked, renders overlay with checkboxes and buttons
-3. **Unblocked state**: When not blocked, renders children unchanged
-4. **Button gating**: Accept button disabled until both checkboxes checked
-5. **Acceptance flow**: Mock `auth.acceptConsents()` and `auth.checkSession()`, verify sequence
-6. **Post-consent navigation for `/auth` paths**: When `window.location.pathname` starts with `/auth`, acceptance calls `window.location.assign('/')` instead of `checkSession()`
-7. **Error states**: Mock failures, verify error messages
-8. **Sign-out**: Verify `setBlocked(false)` and `auth.logout()` are called
+### Unit: utilities
 
-## Quiet-Validation Habits
+| File | What to prove |
+|------|---------------|
+| `src/consents-signal.ts` | `setBlocked(true)` → `isBlocked()` is `true`; subscribe/unsubscribe lifecycle; `consentsOnError` sets blocked only for status 451. |
+| `src/just-signed-up.ts` | `setJustSignedUp(true)` → `isJustSignedUp()` is `true`; reset to `false` returns `false`. |
+| `src/oauth-url.ts` | `oauthUrl('google')` returns the correct URL pattern. |
 
-For auth and consents changes, prefer the narrowest quiet validation that proves the changed behavior, and preserve complete failure output when it does not. In practice:
+### Component: auth pages
 
-- **Prove the changed behavior, not the whole app.** A consents-signal change is proven by `src/consents-signal.test.ts`; a route-flag change by the routing tests. Do not run the full component suite to answer a one-file question.
-- **Keep failure output intact.** Never swallow, truncate, or summarize a failing assertion — the complete output is the debugging artifact. If a test is noisy, fix the test's noise, not the report.
-- **Auth/consents changes are quiet by default.** The overlay and signal are deliberate UX, not enforcement (the rule lives on the server). A test that "proves" enforcement by asserting on 451 payloads or rule text is outside the boundary — assert overlay rendering, checkbox gating, and `acceptConsents()`/`checkSession()` sequencing instead.
+| Component | Key cases |
+|-----------|-----------|
+| `Login` | Form validation on blur; 401 → "Invalid email or password."; `auth.login` then navigate to `/`; OAuth buttons when `oauthLogin` is on; `error` search param through `ERROR_MESSAGES` (`invalid_token`, `token_expired`); `passwordReset` flag gates the "Forgot password?" link; `emailRegistration`/`oauthLogin` gates "Create an account". |
+| `Signup` | Validation (name, email, password ≥ 8); `auth.register()`; "Check your email" on success; 409 duplicate; OAuth buttons when enabled. |
+| `Verify` | Missing `email`/`token` → "Invalid link"; `error` param → "Verification failed"; otherwise `auth.verify(email, token)` and redirect to returned URL. |
+| `Accept` | Served at both `auth/activate` and `invitations/accept`, unguarded; missing params → error; new user → password form (`auth.activate`); existing user → login + accept; 404 → expired message. |
+| `ForgotPassword` | Submits email; shows success. |
+| `ResetPassword` | Validates token from URL; submits new password. |
+
+### Component: TeamDetail invitation resend
+
+Test the cooldown against a frozen clock:
+
+- `withLastSends` seeds `resendCooldownsRef` from each pending invitation's last send.
+- `Resend` is disabled until `RESEND_COOLDOWN_MS` (5 minutes) elapses; the button reads `Wait …` with remaining minutes (`resendCooldownLeft`).
+- On `auth.resendInvite()` failure the service's reason appears via `resendError`; on success the cooldown restarts from the send time.
+
+### Component: ConsentsGate
+
+1. Overlay renders when `isBlocked()` is `true`; children render unchanged when not blocked.
+2. "I accept" is disabled until both checkboxes are checked.
+3. Acceptance calls `auth.acceptConsents()`, then — for non-`/auth` paths — `auth.checkSession()` then `setBlocked(false)`.
+4. For `/auth` paths, acceptance calls `window.location.assign('/')` instead of `checkSession()`.
+5. If `auth.acceptConsents()` throws, the error message "We could not record your acceptance" appears.
+6. "Sign out" clears the blocked flag and calls `auth.logout()`.
+7. During acceptance the button reads "Saving…" and is disabled.
+
+### Integration: routing
+
+Verify the route table exactly as `routes.tsx` defines it:
+
+- Unauthenticated `/home` → redirected to `/auth/login` via `AuthGuard` wrapping the `Shell` layout that owns the `home` child.
+- Authenticated `/auth/login` → redirected to `/` via `PublicGuard`.
+- `passwordReset: false` drops the forgot-password route (and the Login link).
+- `teamInvitations` registers `auth/activate` and `invitations/accept`, both rendering `<Accept />` unguarded; turning the flag off removes both.
+- Catch-all `'*'` renders `<Welcome />` (the public first page), not `<Home />`.
+- `/` renders `<Welcome />`; a signed-in user landing there is sent on to `/home`.
+
+## Quiet-validation habits
+
+- **Prove the changed behavior, not the whole app.** A consents-signal change is proven by a narrow signal test; a route-flag change by the routing tests. Don't run the full suite to answer a one-file question.
+- **Keep failure output intact.** Never swallow, truncate, or summarize a failing assertion — the complete output is the debugging artifact.
+- **Auth/consents changes are quiet by default.** The overlay and signal are UX, not enforcement (the rule lives on the server). Assert overlay rendering, checkbox gating, and `acceptConsents()`/`checkSession()` sequencing — not 451 payloads or rule text.
 - **Server drift is a dry-run question.** If a change touches version strings, the Guards condition, or the acceptance permission, validate with `ulabase setup --dry-run` against the target service; do not encode service state in client tests.
-
-## Adding Tests
-
-Create test files alongside source files using the `.test.ts` or `.test.tsx` convention:
-
-```
-src/
-  just-signed-up.test.ts
-  oauth-url.test.ts
-  consents-signal.test.ts
-  ConsentsGate.test.tsx
-  pages/
-    auth/
-      login/
-        Login.test.tsx
-      signup/
-        Signup.test.tsx
-      verify/
-        Verify.test.tsx
-      forgot-password/
-        ForgotPassword.test.tsx
-      reset-password/
-        ResetPassword.test.tsx
-    invitations/
-      accept/
-        Accept.test.tsx
-    teams/
-      detail/
-        TeamDetail.test.tsx
-```
-
-Run tests:
-
-```bash
-npm test          # Watch mode (Vitest default)
-npm test -- --run # Single run
-```
 
 ## See Also
 
-- [Architecture Overview](../architecture/overview.md) — understanding the component tree for test setup
-- [Operations & Runbook](../operations/runbook.md) — build and dev workflow
-- [Service Setup](../operations/service-setup.md) — the check/apply idempotency that owns server-side validation
 - [Auth & Teams](../domain/auth-and-teams.md) — detailed consents flow and feature flag definitions
+- [Service Setup](../operations/service-setup.md) — the check/apply idempotency that owns server-side validation
+- [Source Map](../source-map.md) — what each file does
+- [Architecture Overview](../architecture/overview.md) — component tree and fragment-token capture

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:eea7e2bc1cb784b99ccc088a779f8debf519e8a304cf5d32bf01caa5298a20c4",
+  "pageVersion": "sha256:3b3ace8aadd8b39c298c7f052ee40d55a12d326906daf2b2505bcea27bf9cc72",
   "claims": [
     {
       "id": "claim_60d379bfef654ae3bb1cc011f1f6a29f",
       "statement": "Two setup files exist: ulabase.setup.ts configures accounts, branding (app name), feature flags (derived from environment.ts), Google OAuth, origin allowlist, and finally points the app's apiUrl at the service; ulabase.setup.consents.ts imports its steps (deferring appPointsAtService to last) and appends the consents gate documents — user schema (userConsentsSchema), users-collection validation, a scoped consent permission, JWT claims (latestConsents/tos, latestConsents/pp), guards feature install, and a Guards rule answering 451. Versions are single-sourced in TOS_VERSION and PP_VERSION constants. Both are idempotent check-then-apply via the ulabase CLI.",
       "evidence": [
         {
-          "resource": "repo://README.md#L38-L62",
-          "version": "repo-lines-v1:sha256:3c1809a9dcceb4ade344639b08b0d558c9b1902efbf07a686a82264afae84cec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTJmNTMyOGVlNmU4MDUwZThhYWZkOGRjODY5YTA2OWNkOTU4NGVkYWFmNTRmZTU4OWQ3M2MzYjdkY2Q3OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZmUyZDk2NjJjOWIyYWUzMzIxOTI0NmNmZDc1YWYyODI0YWUwMjFkMDQ0NTVlZWNlMWI1ODBkY2YxMTg1ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZjQ2ZDk2NTJhNWU1Y2FlOGM5MTE1MjllZTY3ZTY0NzgzOWU0YTMzNTBlMGViMTE5ZjE5MGMzNjE3MjI1ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYTQ3NzY0MDYxZTk0MzQwODQ1NDJhOGIzMzY3NWJkZjA0MzRjMGRlYWJmNGYyNjg1YzdiNDM0NGU5OGUzZjAifQ"
+          "resource": "repo://README.md#L70-L75",
+          "version": "repo-lines-v1:sha256:365ca2a83150459ac402f4c8796f5fa74347ffdc5270515934fddcca274f11aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdjYTFhODRjN2Q0ODg3ODFiMmM4OTYyNWJhZWVlNzAzYmJiODA5Njg2M2M3NjFkYWUyOTlhODIzZTVkNTMyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQxYmVkZWU0ZjY0OGEyYjA2YjdiNTE1OTBjYzVmZTQ5MjFlNTk4NTZiNjU5MjYxMGQyNzNlY2JmMDdjZjMyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYwOGM0ZDZmYTE4YTBiOTY2OTlhYTUzZmM3YWY1MDY1Yzk2ZmFhOGM4YTlkNjg2MTk0NmNiMmViMDY0YzIyOSJ9"
         },
         {
           "resource": "repo://ulabase.setup.consents.ts#L183-L321",
@@ -19,8 +19,16 @@
           "version": "repo-lines-v1:sha256:b647d2fc775b56df76967d49e47d8a2e66b94165726389144adf2e8fba73ebd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTYxYzk3NzRmZmMxMDFiZTYwMzg5ZmE0NDQwMzgzN2NkZmE5OTI0MmQxNDliMzY0ZmU5ODIzMTQ2NmI2ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZjBjY2Q2OTMyYzE5MWU4Yzc0Yjk2MzQzODk4ZWViZmJjMGFiMTdiNTcxMjJmNDE3ZjIyMDY2ZjZmYTgxYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMjQ5YjVjYWJhNWIxOGQwNDJkNjY1ZjcyMDMwODg5ZDgxODc4ODYxOWViZWY2MzNhODMxNGE3MmM4OTliMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4ZWVlNWVlMzRjMTZjZDQ0YzdmZDMzODZjZDEwYmI5Njk0MDY5ODFhZGE4OTJmOTQ1YmY2YjI0ODJmYjZjYWIifQ"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L96-L231",
-          "version": "repo-lines-v1:sha256:3c425d8bb26e0ba3dd7610bfaf657358161ed674f3aad6ceb6e75aaedc842302:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMTljMDdlYTJkNTAyZmQ1NTNkZTgzNWE4MzU3YjYxMTg5YTBkNjE5OGE1M2ExZDlhY2E1OGY2Mjg1MGMzY2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1NWUyNmNkOTIzNjZmNjBkOGVkOTJkMDIzOWYwN2ZlZjc0Y2FjMTRhYTY5YWRkZjljMmNjMGQxMWViMDBhNDYzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4NzE4ZDc0MjNiY2JjMzEwMWU3MjY3YTY3NDhkZDA3NDRlZDVhYWJlOWRmOGU4Yzc5YjJlOGJmMDM3YWM3MDVhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://ulabase.setup.ts#L124-L243",
+          "version": "repo-lines-v1:sha256:7577a50a29ccd204a040f9d92ad7c971e95d77d12d823b64e2fab953b500d781:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNjIxODg0ZTc0ZDY2NDZlMDlkZTY4YzYyOWNjNmIzZmZmYWZjZTJiMjcxNjAxMzZkOTM4MGViMjJhMjg2ZWI0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNmEzMThhMjAwZDc3N2YwMmEwNmVkZWNkZGJiZTZlMWUwNzFmM2QxMmMxOGU2ZjhkM2FmYTI4MWVhNzk1MTZlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMzgzYWMxOTk4YWQ4ODI4ODQ1YzcwZWRmZjlkMjVmY2M3ODk1N2Y1NTMwYTc5ODM4ZDUxODRhMWUxNzBmZTQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NWUyNmNkOTIzNjZmNjBkOGVkOTJkMDIzOWYwN2ZlZjc0Y2FjMTRhYTY5YWRkZjljMmNjMGQxMWViMDBhNDYzIn0"
+        },
+        {
+          "resource": "repo://ulabase.setup.ts#L34-L65",
+          "version": "repo-lines-v1:sha256:13e9fce489eeec87efbd9b09a71bdb9d8c52b1f414eec0771ed99402083bff59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MjM2OTFiN2FiMWJkYWZjNDgzODg3NzM1ZDAzYjM4NTQ1ODE0M2VlNjc1ZjUwODU3NWFlZjBmYzY4NmMzMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NmUxYzA5NjAzZTZlYTE5MWRkZDA0OGRlZGM3MWM2MTk2OTllNTZlYTdmM2NkYmU3YWFiZmU4NTQwNTQzZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMWMzODk0MjJhMmEzMTY2ZmU5OTM4MWU1ZWIzYzQ1NzY5MWM5ZDRjOWZhNjQyODU3OWRmZTI2NDBlYmJmMmMifQ"
+        },
+        {
+          "resource": "repo://ulabase.setup.ts#L83-L123",
+          "version": "repo-lines-v1:sha256:76420aa72997aefb03b6e2c4457bbaa1f379790bb9fd6474a7777d02329a1dd2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4Mzg3MjFjMGIzY2ViZGFmNmZlY2QxNGJjOTk3MjRjYzBiOWY3ZGY2NDIxMDRhMDgyZmJhYjdmNTdlMjMxODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZWNhOWFmY2U1ZjIwMzVkOTdjYjgwNGEwNjI4MmE0YTEyMjM5ZWM1YTI0YWJiNmFlZmVlNzAzZTQ4YjhjODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMTg1MzBlZTNmY2YwOTllNjM4OGViMTFhZDBjOWY3ODNkNDU3MzU5ODY1N2NjMTdlOWMwZWY3NjY1ZGRiYzAifQ"
         }
       ]
     },
@@ -43,12 +51,12 @@
       "statement": "Feature flags in environment.ts are the single source of truth for both the app and the service. ulabase.setup.ts imports environment.ts and derives the server's feature configuration from it, so turning a flag off in the app and re-running setup turns it off on the service too.",
       "evidence": [
         {
-          "resource": "repo://src/environments/environment.ts#L1-L13",
-          "version": "repo-lines-v1:sha256:0b2fba9c71fd1b63438cbadf37ac7d0e703467000d83ce4857c4f401ba517d4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjM4ZDEyYjRkZGZlOTg2NmI3N2M0ZTc4ZWU3NWI4Y2QzZjhlZmM2MjZiMTI2ZmY0NzM2OTU1NGZlY2NlOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/environments/environment.ts#L7-L20",
+          "version": "repo-lines-v1:sha256:fe34f6b8f9f2ae9757324efba1a9dbb640702d7632f4bf49026c18d029f56dfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjM4ZDEyYjRkZGZlOTg2NmI3N2M0ZTc4ZWU3NWI4Y2QzZjhlZmM2MjZiMTI2ZmY0NzM2OTU1NGZlY2NlOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NTc5MWJlYTEyMTM1MjZhNTc5NmY3NzkyZmY0NDYzYjY2NzM3YjZlNDllOGQ0YmM4OWI1ZGNkYjI4ZGY5YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L14-L30",
-          "version": "repo-lines-v1:sha256:d5cb94f562bf6ed3375e3df6322df62f969fbfab05c385632cce28f2c66ad07b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNGJiNzg0ODhjYTcyYTRkM2Y2YzQ3ODAxOGY2MmI2YjNlNmMwMzdiMmM4ODZlMzNjOGIyNzUxNzk3NTA1OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMjY1NjY4ZjRlNTUyNzdlMzAyYmU1YWM2M2Q4NDUxNzFkYWIxYjg3NDZkMmIwMDg0OTNiYWUwOGIzYWZiZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1MTgzN2JjZDIzMDMwOTU3ODA3YTI0ODdjYTMyMzc4Nzc0OTg2ZWRmMmQ1OWE1ZmVmNzRjNWUwMzU0NmVkMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NmUxYzA5NjAzZTZlYTE5MWRkZDA0OGRlZGM3MWM2MTk2OTllNTZlYTdmM2NkYmU3YWFiZmU4NTQwNTQzZGMifQ"
+          "resource": "repo://ulabase.setup.ts#L34-L42",
+          "version": "repo-lines-v1:sha256:795648df02fa3942df2055b7989acddd91f861aa87ab9df066b1bf0237906211:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUyMzY5MWI3YWIxYmRhZmM0ODM4ODc3MzVkMDNiMzg1NDU4MTQzZWU2NzVmNTA4NTc1YWVmMGZjNjg2YzMxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcwZTRkOTQyYmRiNGRjODhjZmY3MWMzZmNlNDlhYzUwOWJhODkxNDMyZTU1YTZhYjYxMDNiYTBjNjExZDU3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU2ZTFjMDk2MDNlNmVhMTkxZGRkMDQ4ZGVkYzcxYzYxOTY5OWU1NmVhN2YzY2RiZTdhYWJmZTg1NDA1NDNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJlOWQzZGE1MzZhMjYyYjViNmI2NGViNzBjNjI5MmFjNjBlZTI4Yzg1NzJiYjcyOTQwMjEyMzc4YjI2N2JlYSJ9"
         },
         {
           "resource": "repo://ulabase.setup.ts#L58-L65",
@@ -85,12 +93,12 @@
       "statement": "Vitest is configured (package.json scripts) but no .test.ts or .spec.ts files exist in the repository.",
       "evidence": [
         {
-          "resource": "repo://package.json#L25-L25",
-          "version": "repo-lines-v1:sha256:832b0f6de58e3a4c78f6cd1c8026e98e13a12b704d25eaad6edd20268aad9310:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODMyYjBmNmRlNThlM2E0Yzc4ZjZjZDFjODAyNmU5OGUxM2ExMmI3MDRkMjVlYWFkNmVkZDIwMjY4YWFkOTMxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMyYjBmNmRlNThlM2E0Yzc4ZjZjZDFjODAyNmU5OGUxM2ExMmI3MDRkMjVlYWFkNmVkZDIwMjY4YWFkOTMxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg2NzA0MTE5YjA2ODQ1N2Y1MWM4YTBkYmQ0MGJhYWRiZjUxYWY4MzNjZmU1MzMxZjlkMTA1OThjOTg2ZDAwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWJlZDU1OGQxYWEzOGNmOTQ0OGFmYThmZDk0YTFmNzY2MzE1ZGMxODRjOTExYTBhZGE2YTMyMTM5MmZiZDJhNiJ9"
+          "resource": "repo://package.json#L18-L26",
+          "version": "repo-lines-v1:sha256:64e9883f7636fafddeaf0e4cef5482281cd088f68142543b0bd1d45389b46ff7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRjNGRlN2VkMzVhMjMzNjQ1Mzk4NjRkYWRiOTM4Yjg3MjMzMzc5MTc5ZDYyOTJiOWZmNWY2MTlhNmMxMzE2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA3ODQ2ODE0YTZmZTYyNjZjMTRmZWY2MWUyZWI4MjcwZGFhNWZlYjE4ZDZiOWZiNWIzN2RmN2NjZDNiNjhkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM3NDE3MzYxMTVmOWYxNTA0Mjk2ODk1M2YyMzUwMzA0ZDk3NTIyNDM2MWQyZmFhM2I2MTI3YmE1OGM2MjhmYyJ9"
         },
         {
-          "resource": "repo://package.json#L9-L9",
-          "version": "repo-lines-v1:sha256:184445a7cc61b5649c844812a5e39239917f2403cc43dcff6080d1e7a966220e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg0NDQ1YTdjYzYxYjU2NDljODQ0ODEyYTVlMzkyMzk5MTdmMjQwM2NjNDNkY2ZmNjA4MGQxZTdhOTY2MjIwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg0NDQ1YTdjYzYxYjU2NDljODQ0ODEyYTVlMzkyMzk5MTdmMjQwM2NjNDNkY2ZmNjA4MGQxZTdhOTY2MjIwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU2ZTYwY2NjYTI5N2EwOTdlMWFkMGI3ZWI2ZWVmY2I4M2FjMzRhMzA0ZDdjOTBhNDI0NTA4OGU5YTE4NzQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTUzZTgyM2Y0NTI5YmY0NTRhOTkyMDQyODRmZTk0NWRmZGE5OWM5NzIyYzBlZDI4NzM0MzAxZDA3OWMwNjMwMyJ9"
+          "resource": "repo://package.json#L5-L10",
+          "version": "repo-lines-v1:sha256:69635f227407a55b05fea8a33a7f261bf376cf25603193fd8f489b31239bdb37:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI1YThjZWNkZjcwMzM2NzEyNGJiZDU0ZjcxMDhmNDEzZWYyMGQyNzA3N2U4ZGRlZmRhZjY0ZTRiMzE3MWNhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk5MWRjOWQyZDBlNGRhMzJhMDE3Nzg3ODVkZTIzMzc1MTYzYzBhMzE4ZGQ4MjY3OTNiMjU0ZWY3NzlhNTdhNiJ9"
         }
       ]
     },
@@ -99,12 +107,12 @@
       "statement": "The @ulabase/cli package is a devDependency used for declarative service setup via the ulabase CLI tool.",
       "evidence": [
         {
-          "resource": "repo://package.json#L21-L21",
-          "version": "repo-lines-v1:sha256:a5c186c54908094888052ece13f495160a7f2fea6e448598633142fdc3d1210e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVjMTg2YzU0OTA4MDk0ODg4MDUyZWNlMTNmNDk1MTYwYTdmMmZlYTZlNDQ4NTk4NjMzMTQyZmRjM2QxMjEwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVjMTg2YzU0OTA4MDk0ODg4MDUyZWNlMTNmNDk1MTYwYTdmMmZlYTZlNDQ4NTk4NjMzMTQyZmRjM2QxMjEwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQzNWM3ZGE5NmJmOGNjMWNlMmYyNmViMDJlYWUxNGIwN2JiOTE0MmViNjUzZWNkNTMxMjVkNDAwZjUwNGYyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjg2NzA0MTE5YjA2ODQ1N2Y1MWM4YTBkYmQ0MGJhYWRiZjUxYWY4MzNjZmU1MzMxZjlkMTA1OThjOTg2ZDAwNiJ9"
+          "resource": "repo://package.json#L18-L22",
+          "version": "repo-lines-v1:sha256:e7f8f4e765f7009b28daf5dfeea5db8e113942aa795f42d4b38950c3fbbb0e3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRjNGRlN2VkMzVhMjMzNjQ1Mzk4NjRkYWRiOTM4Yjg3MjMzMzc5MTc5ZDYyOTJiOWZmNWY2MTlhNmMxMzE2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU3MGQ4YzFiY2I5YjE5Mjc2ODEzOTgxZjc0NzhkMTJiZmY4YjE2ZjljYmVjYjQ5OTBmZmQxZmU4YzBkZmU5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA3ODQ2ODE0YTZmZTYyNjZjMTRmZWY2MWUyZWI4MjcwZGFhNWZlYjE4ZDZiOWZiNWIzN2RmN2NjZDNiNjhkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY3YmIwMjM0NjVlYzI5MjQyYTE0NzM4ZDFhNmY2ZmFmNTAwMmMxMTIzNzJlZjQxN2QzMTMwMzRkODg0MTg2YyJ9"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L1-L8",
-          "version": "repo-lines-v1:sha256:669175d85f0f3866139f721aee95e1dd7a733162a228fc9fcd07528ee19de55a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzY2I0YzEzZDY3NzU5ZDU0Zjc2NzFkNDQwMzQ5NzJkMDkwM2EzOWQwOGFmYWU3M2JiOTgxZWI5YWIwZGNmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM4ZjZlZWRiZjRlNmQwZDdkMzg3MjI2NGNlODEyNWQ1OWIwODllMWI4NjIyYTlkOWExZGExY2M3M2MyMTJiNyJ9"
+          "resource": "repo://ulabase.setup.ts#L31-L33",
+          "version": "repo-lines-v1:sha256:b56e1c09603e6ea191ddd048dedc71c619699e56ea7f3cdbe7aabfe8540543dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM1MjUyMzk5ODdhNzQ2MDQ0ZDMyM2I0NzlkNjg3ZGZhNDE4NGM0N2E0ZjdkZTgyYjcwM2IxOGQ4MjM5YjM5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcyMWUxNWYzODYxN2NjMWQwMGU3NjE3MGQ5MmJmYTc5YWQ5NjBiNjBlZTFiMGY5NDA4NzFiOWM4ZDg2M2Q2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTIyNzcwNzJmNmM5OGZkNWQ2NDY1ODRhYzIwYzJjYjYzMTY1MTIzYWFiMGIzZGMxZTA3ZjhiODAwMTI3ZmQwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmMzYzljYWJlNDk3ODUzZmU1NDc1YjFlMzU1NmQxODYzNmIwYTljOTJhM2YxZDAxZmM3MWRhMmI0NmNkNTQzNSJ9"
         }
       ]
     },
@@ -149,16 +157,16 @@
       "statement": "Feature flags in environment.ts control route availability: emailRegistration enables the signup route (along with oauthLogin) and email verification, passwordReset enables the forgot/reset password routes, and teamInvitations registers the invitation acceptance page on both of its routes — /auth/activate for a new user and /invitations/accept for an existing user. oauthLogin enables the OAuth sign-in buttons and oauthProviders lists the providers rendered (default ['google']). These flags must match the service's Sign-up Mgmt → Features toggles.",
       "evidence": [
         {
-          "resource": "repo://README.md#L99-L101",
-          "version": "repo-lines-v1:sha256:ee42374f0d61da68cf35364466a4ecfafdf406c1d9ecdc6d5d13b89a4c189dac:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ0NzVkNzE3ZThmZjQ4MDU4MTgzZGI0MTk1YzBiNTQwNmViZmY3MmUxYjVlOGMxNTIyNDQ3MmM5YThlNzIxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RmYWNhNmU5MzgyNTU2ZjIxYTMyOGY4NzJlZDk2ZjAwZjUwNTAzNjJkMzcxY2YyOTcyNzQ0NDMxOWNiNDM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc1YjdiMDA3MzE0MzkwYjNhZTA4YTNiM2UwOWZmZGZkZjE2NmM1ODRlODdjODk0MTgzMTI1N2RmNjRmOWQ3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQyMDViMjk4MTM5OWU3YjBjYjFjMTZjMThkZGY0NDk3OTM2NGI2ZDJhZDQzZWJlZjQwYmJkMTNhOTJlMzY1OCJ9"
+          "resource": "repo://README.md#L130-L133",
+          "version": "repo-lines-v1:sha256:64b55d73fa75328805d93cfb0a823ed00af4ae046d426414b47727f97961541b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RmYWNhNmU5MzgyNTU2ZjIxYTMyOGY4NzJlZDk2ZjAwZjUwNTAzNjJkMzcxY2YyOTcyNzQ0NDMxOWNiNDM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEyNTVjZTRjNDBlYzkzMWZmYWJkNDBkZWEyNTdkMWJiYzBhZDRiYTNlZjQ4N2E0MmQzMmYxOWUzNzY3YmNiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQyMDViMjk4MTM5OWU3YjBjYjFjMTZjMThkZGY0NDk3OTM2NGI2ZDJhZDQzZWJlZjQwYmJkMTNhOTJlMzY1OCJ9"
         },
         {
-          "resource": "repo://src/environments/environment.ts#L1-L13",
-          "version": "repo-lines-v1:sha256:0b2fba9c71fd1b63438cbadf37ac7d0e703467000d83ce4857c4f401ba517d4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjM4ZDEyYjRkZGZlOTg2NmI3N2M0ZTc4ZWU3NWI4Y2QzZjhlZmM2MjZiMTI2ZmY0NzM2OTU1NGZlY2NlOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/environments/environment.ts#L7-L20",
+          "version": "repo-lines-v1:sha256:fe34f6b8f9f2ae9757324efba1a9dbb640702d7632f4bf49026c18d029f56dfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjM4ZDEyYjRkZGZlOTg2NmI3N2M0ZTc4ZWU3NWI4Y2QzZjhlZmM2MjZiMTI2ZmY0NzM2OTU1NGZlY2NlOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NTc5MWJlYTEyMTM1MjZhNTc5NmY3NzkyZmY0NDYzYjY2NzM3YjZlNDllOGQ0YmM4OWI1ZGNkYjI4ZGY5YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://src/routes.tsx#L19-L119",
-          "version": "repo-lines-v1:sha256:69f9eec787e6d4969262e47e04703e8bb7e089bbf0ee2b265f74171150fe7947:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5NDY1M2ZhY2ZhNDIyYWExMDhhYzMxYWE1YTAyYTkyMDc3OWEzNjAzYjkyOGViYjcwMDI0YzllY2M1NGFhNjVhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlMjYwNDBiYTU4YzI2ZTIwY2UzNTEyYTEwN2Q1MTc3ZjA3YzQ0YjkzYzJjNTk4NDIzYjQ0NTM0ZTY5Zjg0ZWFlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNTI5NzQ1MDRmMmRiNWU4NzhhMjc5ODYzMmZhYjk1YjVmMDMwODBhZmViZTJmYzI5MTg2NTMwMWVlODA5MmVlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiMDJkMmMwZDZkYzVlNzRkOTJmYTE0YjkxZGJlYTI2NDA5MGJlYjM1ZmRiOTE4OGQ5YjM0MTE4MWRjZTlmNGNlIn0"
+          "resource": "repo://src/routes.tsx#L20-L129",
+          "version": "repo-lines-v1:sha256:620a6c30b7eb4d196ecbfd255e8690995a34d3c88e7ae3ef1f3aab6ef016289d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5NDY1M2ZhY2ZhNDIyYWExMDhhYzMxYWE1YTAyYTkyMDc3OWEzNjAzYjkyOGViYjcwMDI0YzllY2M1NGFhNjVhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0YjA2OTEwM2FiOWNlM2U2NmZkYzIzZDE1NTI5YTliODRiZGNhYmQ4NmQyOTA1MDMxODljMDE4NThjYWQ3YWM2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNTI5NzQ1MDRmMmRiNWU4NzhhMjc5ODYzMmZhYjk1YjVmMDMwODBhZmViZTJmYzI5MTg2NTMwMWVlODA5MmVlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiMDJkMmMwZDZkYzVlNzRkOTJmYTE0YjkxZGJlYTI2NDA5MGJlYjM1ZmRiOTE4OGQ5YjM0MTE4MWRjZTlmNGNlIn0"
         }
       ]
     },
@@ -167,7 +175,7 @@
       "statement": "OAuth providers can be extended beyond Google by adding entries to the oauthProviders array (e.g., 'github'). The OAuthButtons component renders a button for each configured provider with icons for Google and GitHub. However, ulabase.setup.ts provisions OAuth credentials only for Google (via GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET env vars) — there is no equivalent setup step for GitHub credentials.",
       "evidence": [
         {
-          "resource": "repo://src/environments/environment.ts#L10-L10",
+          "resource": "repo://src/environments/environment.ts#L17-L17",
           "version": "repo-lines-v1:sha256:bf2cc6976aa0e591a40c806845ca02f184434c2af82a0e3f1c4ec7d2df6d004d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYyY2M2OTc2YWEwZTU5MWE0MGM4MDY4NDVjYTAyZjE4NDQzNGMyYWY4MmEwZTNmMWM0ZWM3ZDJkZjZkMDA0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYyY2M2OTc2YWEwZTU5MWE0MGM4MDY4NDVjYTAyZjE4NDQzNGMyYWY4MmEwZTNmMWM0ZWM3ZDJkZjZkMDA0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY4NGRhMTI4Y2FmNzhmYmUzYTNjZjc2ODI4OGY0N2U0Yjk1ZmE2MGYyODZlNDE4MDBiNWQ5Y2QxNzU5NzQzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZkOGM3MDk0ZmZmMDAzZTAxODRmZjM4NjY0NWM5OWI3N2IyODQ4MzEzYTI3MDZmY2M2YmY0YmI0NTNlMzZhMiJ9"
         },
         {
@@ -175,34 +183,30 @@
           "version": "repo-lines-v1:sha256:24eae95f91338828b0e2ed356356dd6da8eb67f03cca1884a5670658c93ce315:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2M2I3YTdiMmZiMGU5ODJmOGE5ZGRlMDQzNGVjNGRiMDYyNmYxYjJiMzc5MjBkNzdmNDhjOGQzNmY4MjdiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU5YTgxNDY1ZWZlOTRlMDY4MzAyOGI0YzRlNTUxOGJkZDNiYmE5MjEyNjZiYzljYzI4YjAzYTMwN2VlN2E1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY4ZjQ4MGVjMTlkODI5YzczY2VmY2ZmMmQ3ZGU0MmUyMzFlY2NjZTgwMTBhNGY4MTBhYzJiZjIxNzQxNTcxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzE0Y2ExMTMxYzg2MjU3OGUwZGY3OTVjNGEyYTY5Y2E3NjdkMzQzYmJmMGViNzRkMjg4YjE4MGM5OWVmMzM3NSJ9"
         },
         {
-          "resource": "repo://ulabase.setup.ts#L161-L201",
+          "resource": "repo://ulabase.setup.ts#L174-L214",
           "version": "repo-lines-v1:sha256:be419255b50901ab0833cbee26885222ea4d8ed676f0952a16204288361d101a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDE0M2UyZjYyZWRhYzA3NThiOTBmZTY0ZmU2ZWUzOTJmMWZkMmRkMDA5NzA5N2FlNTZlZWUxODllYTc5NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MjIzOWIxYmQ4MmI4NWVkNTBjMThhYmU2YjhlOTk3ODc1NWRhYzZmZDgwNDA5MjRjOGE4ODBjNTJmMDY1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMDg2ZDQ2NjNhYmFiZGE5ZjJmZTIzZWU4NjAyM2UxNTQyMmQwOWU2YzI1ZTU3ODBkZDMyZGExNzNlYTI3NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiYWNiZmRjODg5MjgzOTVlZTRiOGY5OTkwYzA3MDU1ZDRkZTYwZjE2ZTE3MDNjODUzMjRhZmM5MGUxZjY1OTIifQ"
         }
       ]
     },
     {
       "id": "claim_d5d58068bb2d45ba89b52f4f7779cd43",
-      "statement": "Key direct dependencies and their lock-resolved versions: @ulabase/kit-react is declared ^0.14.0 and locked at 0.14.1, react ^18.3.0 and 18.3.1, react-dom ^18.3.0 and 18.3.1, react-router-dom ^6.28.0 and 6.30.4. Key devDependencies: @ulabase/cli is declared ^0.14.0 and locked at 0.14.1, vite ^6.0.0 and 6.4.3, vitest ^2.0.0 and 2.1.9. The framework-agnostic @ulabase/kit is not listed directly in package.json; it is a transitive dependency pulled in by both @ulabase/kit-react and @ulabase/cli, each of which pins it at exactly 0.14.1, so package-lock.json resolves a single node_modules/@ulabase/kit entry at 0.14.1.",
+      "statement": "Key direct dependencies and their lock-resolved versions: @ulabase/kit-react is declared ^0.16.0 and locked at 0.16.0, react ^19.3.1 and 19.3.1, react-dom ^19.3.1 and 19.3.1, react-router-dom ^7.18.7 and 7.18.7. Key devDependencies: @ulabase/cli is declared ^0.16.0 and locked at 0.16.0, vite ^8.4.0 and 8.4.0, vitest ^5.1.2 and 5.1.2, typescript ~5.6.0 and 5.6.3. The framework-agnostic @ulabase/kit is not listed directly in package.json; it is a transitive dependency pulled in by both @ulabase/kit-react and @ulabase/cli, each of which pins it at exactly 0.16.0, so package-lock.json resolves a single node_modules/@ulabase/kit entry at 0.16.0.",
       "evidence": [
         {
-          "resource": "repo://package-lock.json#L1246-L1288",
-          "version": "repo-lines-v1:sha256:d2007f6634ef830f14e90fd4202cd4d37074aaee3fb0a0b80056ede7a0f768ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OWQ1NDIxNTVmMTI2Y2RkNDViYjMxNDRhNGI1YmFjOGFlYjUzMWU3YzgyYzRhMzUyOTgxYjc1ZmFmYjZkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NDk2NjcwNmU0YjFjNDBlNmE4M2M0OTgyNTU3ZGUyNThiNmQ2ZWJjOWVkZTE1MjcxYzdhNDIwMzYyOTYwOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOWRjMmE5OWUxNDJmZTY4NjE3YzBlZDg1OGZmNjJkYWY3NjIwZTlhOTdmYzM1MzFlNDdkZTEyMGUyNWI0M2MifQ"
+          "resource": "repo://package-lock.json#L1146-L1241",
+          "version": "repo-lines-v1:sha256:712b7707841a1b873323229877c3bb7fc7264057573e006f9a728bcf87f682c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MTkxMjI0ZTdkMGYxMDU5NmUzNzljOTIzZWJhNzE5ZmY1MDVlNTcyNWIxMzdkOTJlYWE5NGRjYjQzYjc3NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MzJhZjE2OGE3YWI3ZjAxMTliM2FmYzBjOGI4ZmY5ZDNkZWQyNmJjY2I2MmIyMmM0OGQ2MWMzNzQ2NzNjMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwOTZjNzNiNDJkZTk2Mjg1YzA4Y2RhOTVhMDVhMjc2N2VjNTY4OTQ0YzVjMDZmMzhlYzcwNDRkYzhhNTk1MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNjIxZWQ1YmQ3ODM2NmRlZjVlNzAxNTQ3NGMzNDcxYmY1ZWU1OGY3ZWFkMGMxM2NkYTZlNDg5ZGU1NWVlZmMifQ"
         },
         {
-          "resource": "repo://package-lock.json#L1855-L1921",
-          "version": "repo-lines-v1:sha256:e9975bd9c8553d26a07e9634c7110c3d53b862cb86b573164478e89a06faffd2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhY2I5MTliZTMzNzY5NTJiNGIyMjZmY2U5ZTgyMTJjNjA2MWQ5ZGQ1NWE5MGI0Y2ZlMjlmMjRiMTM4ODRiYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZTk3MjcwOGEyYWI4M2IzYTgzMzRjY2ZiNWE5MzA0ZTQ1MDliNDdiNTQ2MDNhYTg2MjVjYmUxMDQ5MjZlN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MTlkYjJmNTEzNGY4YTA5NWQyZTFmMWM5ZGFiMjkxYjRlNWNhYTFhMmFkOWZhZGI4MWYxOGZjMWQyZTY4NmMifQ"
+          "resource": "repo://package-lock.json#L406-L433",
+          "version": "repo-lines-v1:sha256:377f5d2d313f58e64c0f4572ef35c05822ccb4be1e4c5d819da9a015a270ba2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OWQ1NDIxNTVmMTI2Y2RkNDViYjMxNDRhNGI1YmFjOGFlYjUzMWU3YzgyYzRhMzUyOTgxYjc1ZmFmYjZkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNTA2Y2Y4ZjAwNDFhNmI5ZThhYjUxMDcxZjg4ODgyNzYzYTFhODM5MzQ4YzQyYjQ2OTViNjhiZWU0ZmY3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3YWY2YWRhZDI2MmViMDQwZmU2NjA0ZjQ2MjBhZWI4NjFiZWRlZDI4ZTM5M2QwYzk1NGE2ODU0OTZjNjAxYTAifQ"
         },
         {
-          "resource": "repo://package-lock.json#L2123-L2161",
-          "version": "repo-lines-v1:sha256:d10c96850370e1b2991a8d34b0e8d12e2b8c2bbc93c7c6206754f3db802ca774:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMWMwNzgxNGI0M2QyNzM0Y2Q2YzdiZDUxNWRlMDI3Y2M1Mzc0YWRhMjFhMWVjMTRjODFmZTk1ZDUxMjM2ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YWQ1NjRkZWZmYTBlNWM4MWNjZTBkZDlmMjVhMWNhNWM2N2UxMDBlNGU4ZGFlNjUzZmY0OWVmYmFmOGNkODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNWJjZWE0MzE3NGY5NTczYjE4NjMyMThlMDlmNDM0ZDllNGQxZjZjYjc3NDM0ZWQwZjk3ZDdmMjY5MTQ1OTEifQ"
+          "resource": "repo://package-lock.json#L982-L1036",
+          "version": "repo-lines-v1:sha256:7459b4e18d3228c12f7aed5a7243051f1cbfd4bb291c035394d55fe0da417950:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhY2I5MTliZTMzNzY5NTJiNGIyMjZmY2U5ZTgyMTJjNjA2MWQ5ZGQ1NWE5MGI0Y2ZlMjlmMjRiMTM4ODRiYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZTk3MjcwOGEyYWI4M2IzYTgzMzRjY2ZiNWE5MzA0ZTQ1MDliNDdiNTQ2MDNhYTg2MjVjYmUxMDQ5MjZlN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMzJmMTg2MjE2OWFhNTc1YzA3YmUyMThhNDFkZDJmYjBhOTgxMTAzNjgxOTYxODU4YWNhNmQ1NDhiNzdiNWEifQ"
         },
         {
-          "resource": "repo://package-lock.json#L2711-L2751",
-          "version": "repo-lines-v1:sha256:9e77512d6be59e8a9304d76e2d1f9d76b5fb79ad7d9a54f4338a04df015069e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZmRhMTU4ZmMyNDJhMzE5NzE5Y2JjNTdlMmQ3Zjk1ODk3MTYxZTJlZWFiOGQ2NWQ1NThhNmNjOWFiN2RlZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YzAzYTYwNDMyMGQ5OThhOGEyMTU0NDhjOTBhNzI5NGUyODMwNjE2NWYyNWJlNGU3MjI5MTUwNzY4ZGYxYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NmVkNmFjZjVmNjkxZGFlZGJmMTc2ZDMyZTAyZjhiNTIyNjgxZmYxN2M5ZDY3MDk4MzY1YTMxNzUyNmY1NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ZmZlNmExZDQzZWRlOWM3OGZlYTM5YTI1ZmY0MTExZDUwYzBjNTAxOTBhNDRkMjg5ZWU5NjJhOGNlMDI4MWUifQ"
-        },
-        {
-          "resource": "repo://package.json#L1-L32",
-          "version": "repo-lines-v1:sha256:140419ea3e5ffde17892b9ecf76e3c0afc5fa9fc1db5d668324e7e923bf9db57:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://package.json#L1-L26",
+          "version": "repo-lines-v1:sha256:32c486d1c29d0dbdf4f6a2385b3f24813f3f6e9f90e86dd245e970ff7f4e574f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjNzQxNzM2MTE1ZjlmMTUwNDI5Njg5NTNmMjM1MDMwNGQ5NzUyMjQzNjFkMmZhYTNiNjEyN2JhNThjNjI4ZmMifQ"
         }
       ]
     },
@@ -237,10 +241,58 @@
           "version": "repo-lines-v1:sha256:2e00bef49167a7f27512d69c42c944bed2c4c25673071568eaae467311f14923:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMDk2ODU2ODdjY2I3N2JmZWY3ZDliMDM4YzE0Y2RlZDQzNjBjNzNkMmEwZTE3NzUyNGNhOTljY2FlYzMwYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YTYyYjVmOGQ1MjhlMGIzYmNjMWIyMzMzMDlkZTE0NDRhZWQ2ZjUxMzBmNTk4YjJlMDM1YWVkMjk2ZTVhYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMTMxMGEzZWNhMmZmMDljYzU4NWM5OGE2NDI5MTFmZTdlNTU4MmZhMzgwNDJiZjNhZGQzZGQ1MzIzNDU1YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZTJkYWIxODdiN2ZjNTczODQ0NzMwZTM0NmU5ZmY4NzEzNzhmMTIzZjVhMjE5MGYzMThmY2M2YjNhZThiOTkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_749b36979ffc401fa8d6839343484149",
+      "statement": "The app has two first screens: the public Welcome page at '/' (src/pages/welcome/Welcome.tsx) presents the starter's pitch, a live service connection panel (service id, address, and a /ping status check), the docs MCP server at https://d0c5a1.ulabase.app/mcp with per-agent setup snippets, and a six-step 'make it yours' guide. A signed-in user landing on '/' is redirected to '/home'; the catch-all '*' route also renders Welcome. The signed-in Home at '/home' (src/pages/home/Home.tsx) shows a feature grid driven by environment.features and an auth.api('/demo') fetch demo with sample code.",
+      "evidence": [
+        {
+          "resource": "repo://src/pages/home/Home.tsx#L22-L36",
+          "version": "repo-lines-v1:sha256:bd83836c8e28ea86814547734339586e149fb489cbf73cc5ab951c29f51e6eeb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYWMyMGU4Y2I5OWIzZjg1NGNkN2Y0ZDY0MGVkOTcyM2UxODM1YTg1M2YyZDllZTE1NzE2ODZmOGIyY2QwNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiOTQxZDVhY2EwZmI0NTI3YzYxNWNlMGM3N2MwMzRhZjUwOGJmZDUzZWNmNWE4OTY5ZmZkNWE4MGE3NDQ4MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5N2EwNWY1ODgyOGViZTc3NjQ4OWVhMDEyYmJiZTA4YTJmOWRhOTU4ZWJhZGM2MTA4ZmZjZGVlN2ZjNWEzZDYifQ"
+        },
+        {
+          "resource": "repo://src/pages/home/Home.tsx#L38-L76",
+          "version": "repo-lines-v1:sha256:19d16f336ba53d4b3185b2f3a142678bc00fedfe28c0c9d1240fab9005386eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTliYzk2OTZmNjI1NGZhOTA0YTM1YjU0MWZiMGEyOWUxY2Y4YWRhZTZlYzM5ZTk3YjUyMDMxYjUyYTIxMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMWRmY2M1MmYwMzg3OWNkMDRkM2VjYjQxOTNkNzAxOTA5MjdhNjliY2M1YWIzMmI2OGU4NTFjNzI0NjZiNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzMzE5NTZhMWVjNTZkMzkyMDZlM2E4YmE4MTI4ZDY0M2I4ODcwNjc2ZWVhNDBkNDAzNzM5NTM1YTRlMWU1OTMifQ"
+        },
+        {
+          "resource": "repo://src/pages/welcome/Welcome.tsx#L105-L125",
+          "version": "repo-lines-v1:sha256:19443f7656a927a140823521e7c4e2adb7413e8bac46603ccd329ec275831c77:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNmRhYTJkOWI2OGVlMTYyYjlkNDMxMWIwNjFmMDhkZDAyY2MxNzNiOTA2M2Q2YjI5MWJlNjZlOTMzYzk1ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYzA4NzVlODE1ZDZjMzBkMjc2NTgyZWI3ZWEzNjgwNjMxYmUwZWFkYWNkMGEyNTA4MGRhYTA0MGRlZjFjMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmZWQ3MDBjZDcwYjgxZDYxM2VkYzQ2ZTEzNjU1MDk5MjU0MDk4NmY3Nzk3YzFkOTlmZDI2OWYxOGMzZWIxZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNzc2NGU3ZDY2ZGUzMDc3OTk1OTg1ZWFkNmU5ZDM3ZTI0NjYxZWFiOTJhODU3YzNjNzY1ZTc5NDE4ZjliODIifQ"
+        },
+        {
+          "resource": "repo://src/pages/welcome/Welcome.tsx#L138-L166",
+          "version": "repo-lines-v1:sha256:c86bd0e9aa94714ab427d3facb7f1c6b76dc0f73613c457e1032a327cf8d08a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZTM4ZDJkNmU5Nzk3N2IwZTY3Mzg4MzVkYjVkNTJjMzQ0NmNmNjU3ZGYwMTIxNzEyZmY1YTg5MDM3YTM4YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MzA1YzIwYWZjZDU4OGYxZDllNjRlYTEwMzEzMWQwZDFkNmZiM2NiMzg5NmU1NDZhZGZhZWIzZDBhN2Q2NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMzNiMzVhOTExYWIyZDVhYzMwYjdlMjg3MDk5ZDQ0NDFlN2MyMTE4YmNjNDlhOTE4OGZlNWE1N2MwN2I1ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNjNjNDNmN2EwYjk0NzIwZDBmNmJmZWQ0MjY5OTU5YTUxZGFiMDZhOTk2MWM1ZjU4Njc4NWI3NzU1ZmQxZWQifQ"
+        },
+        {
+          "resource": "repo://src/pages/welcome/Welcome.tsx#L48-L75",
+          "version": "repo-lines-v1:sha256:61897ee633ce51d8c417b3172abe8779ede40764d6ae740127047a98424f8f92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODc2MjVlNTc4ZWM2NTZiMGZjMGZkODVhM2Q3ODA5YTY2MjgwNjAxYjVlZWQyZDgxYTU1YTQyZjMyMjlkMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOGE0ODczOTUzOTJmNTI5ZGExNTNkNWFiMDVkNmRmYTk4MmE1MjgyMjNkZGNhNTg2MzczZmZkNzEzMjRiZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMzZlZjhmZWFiNTJhNTRjNGQ1NTk0MjE2YjI5NzFhNzdjYTg0M2ZkMDkzYWQ3MTUzZjhjYTU2NTk1MGI3ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNGU4NWJhZDRjOGFlODBjMGIwOTFlYjIxOWRmMDdiNzBlNTllMDQ0Yzg0MzY4NzU5ODUzMDIwNzY2MzFkYjAifQ"
+        },
+        {
+          "resource": "repo://src/routes.tsx#L102-L129",
+          "version": "repo-lines-v1:sha256:406b19d0d132af0c30f3fe360a644ecaadff2ff871922da00f458d737c1bb01a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyN2NjNWE1MDBkMjE0M2Y3YjJhYWFkYzhkMWI5OTIxOTZiNDRkZmExYTZjYjM4NmYxMDkzYjhhNzljMjZiOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMDY5MTAzYWI5Y2UzZTY2ZmRjMjNkMTU1MjlhOWI4NGJkY2FiZDg2ZDI5MDUwMzE4OWMwMTg1OGNhZDdhYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMzdjYzAwYTc2YjVhODYzYTVkMDkwMGVhZTQ2NTEwNWViOWMxMGMwNDczMmQ3NjA3ZTY5N2Y1YjU1MzJlMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19ad965d1457439b8e8e4f854bcbb1c8",
+      "statement": "The app's service address comes from VITE_API_URL, which Vite reads from the env file of the mode it runs in: .env.development for npm run dev and .env.production for npm run build. ulabase setup --srv <srvid> writes VITE_API_URL into .env.development; ulabase setup --srv <srvid> --env production writes it into .env.production — one service address per environment file. environment.ts turns VITE_API_URL into the apiUrl the app calls; empty shows the connect-your-service ConfigPage.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L58-L64",
+          "version": "repo-lines-v1:sha256:cfe6ff6386955f1e83d6206420dc9350cb15c97fae40c0817cdf69cc01ebcf9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U1Y2E3ZDFlNmU1NGY0OGRkNGNhMTkxMzY3ODNiZmZhNGUyOTQ2YTZhNTJiNzJhNjc3YzliODJkOTFlZmRkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBiZjJkZjYzNDNjMTU1MThkOWJjMTU2MGE1OWYwMGE1ZjM0NzM4YTBlMWVhNzM2NjdjNTkwOTYzODI5MmM3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjVmNWIyOGI0YTBmNWRhY2ZiMjMwM2IwODQ3MzY2MmE0ZWNjZWVhM2Q2NjA4NTU2N2M2MmFmZGZhMzljMDNhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJmMmRlNGRjNDViYTA2NTBjNzllMGVjMjA1NjYwY2ZjZDQ3M2MyMGRhOTg2MzYyYzFmNmVkMjE2OTA5MWU2OSJ9"
+        },
+        {
+          "resource": "repo://src/environments/environment.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:22a64911b4902e84cde70927c98218aa3f0123f16766fe249b70010c57b9d619:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkZDBiMDczNmExYTUzZDZhY2VhMDEyNDNjMTEyMTFlODNmNGEzNTdlNWU2ZDEyMTQ3NGQ1NWZmMTU1N2RkMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MjJiY2EzYzhkYjI0NjUwMjhmOGE0YjgyNzk0ZjYwNDU4YmYzMjQyODQzYmFkMzdmMjgwYzMyOTYzYTFmZjAifQ"
+        },
+        {
+          "resource": "repo://ulabase.setup.ts#L83-L114",
+          "version": "repo-lines-v1:sha256:ed30eeb075a7b4f77e0206623df64b32285e0562432a9dfb4e046c64c4938f97:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4Mzg3MjFjMGIzY2ViZGFmNmZlY2QxNGJjOTk3MjRjYzBiOWY3ZGY2NDIxMDRhMDgyZmJhYjdmNTdlMjMxODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMDY5OTNmMGY5N2ZkYTAxNWMwZWEwMmI1OTc0Njg0ZjZlMWY0Y2M2OGI4ZDUwZTZjODcyOTdhYTc0M2RhMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZWNhOWFmY2U1ZjIwMzVkOTdjYjgwNGEwNjI4MmE0YTEyMjM5ZWM1YTI0YWJiNmFlZmVlNzAzZTQ4YjhjODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxOGE3MjJjZGZkNTkzZTZiMTI0ODM2ZjkzNGU5NTMwYWVjYjhkOWU2M2Y3MWNmODk0ZjU2MDY3NzFkNjYwYWEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-19T17:44:44.189Z"
+    "at": "2026-11-28T16:15:16.279Z"
   }
 }

@@ -1,56 +1,84 @@
 ---
 type: Architecture
 title: Architecture Overview
-description: Runtime architecture of the Ulabase React starter — component tree, authentication provider setup, routing strategy, consents-gate overlay, fragment token capture, and config gating.
+description: How the Ulabase React starter is put together — a Vite/React 19 SPA with no server of its own, the main.tsx to RhAuthProvider boot chain, fragment token capture, config gating, the consents overlay, feature-flag gated routes, and environment.ts as the single source of flags shared with ulabase.setup.ts.
 tags: [architecture, react, auth, routing, ulabase, consents]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-19T08:38:08.737Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T16:15:16.279Z
 sources:
+  - id: openwiki-source-f8d10828394c4129061d5b0e
+    resource: repo://index.html
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
   - id: openwiki-source-54631e6ebf1d3b815c4a5eed
     resource: repo://src/App.tsx
   - id: openwiki-source-a3fd7ec517783a7d5d8842d0
     resource: repo://src/consents-signal.ts
   - id: openwiki-source-9674080b0675d512256b80bc
     resource: repo://src/ConsentsGate.tsx
+  - id: openwiki-source-eaae96b81373abab97667f4f
+    resource: repo://src/environments/environment.ts
+  - id: openwiki-source-440d3aa4e5dbdff8211c15e3
+    resource: repo://src/just-signed-up.ts
   - id: openwiki-source-95bfccfd0c712f6e72040e0d
     resource: repo://src/main.tsx
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T10:18:51.278Z" }
+  - id: openwiki-source-c9161dbd621f22e3073aa0a1
+    resource: repo://src/pages/auth/login/Login.tsx
+  - id: openwiki-source-d246777daf29ea6fdf9f8b53
+    resource: repo://src/pages/shell/Shell.tsx
+  - id: openwiki-source-99507e9e04f5f6ea89671cc7
+    resource: repo://src/pages/welcome/Welcome.tsx
+  - id: openwiki-source-07aa4341cebe71bfc8fd2890
+    resource: repo://src/routes.tsx
+  - id: openwiki-source-34f568b222540eb11aa44859
+    resource: repo://ulabase.setup.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
 ---
 
 # Architecture Overview
 
-This page explains how the application boots, authenticates users, routes requests, enforces consents acceptance, and gates unconfigured deployments.
+This page explains how the application boots, authenticates users, routes requests, enforces consents acceptance, and gates unconfigured deployments. The starter is a Vite/React 19 single-page app with no server of its own: accounts, teams and data live on the Ulabase service, and the browser calls that service directly.
 
-## App Bootstrap
+The whole chain is short: `main.tsx` mounts `RhAuthProvider` around `App`, which captures a fragment token and either shows the config screen or hands a feature-flag gated route tree to `ConsentsGate`, which in turn lets the router render the public pages or the signed-in `Shell`.
 
-The following diagram shows the startup sequence from `main.tsx` through to first route render.
+## Boot Chain
+
+The following diagram shows the startup sequence from `main.tsx` through to the first route render, including the consents boundary at the service.
 
 ```mermaid
 sequenceDiagram
-    participant M as main.tsx
-    participant RAP as RhAuthProvider
-    participant A as App.tsx
-    participant CS as consents-signal
-    participant CG as ConsentsGate
-    participant RR as React Router
+    participant Main as main.tsx
+    participant Kit as kit auth
+    participant App as App.tsx
+    participant Router as useRoutes
+    participant Gate as ConsentsGate
+    participant Sig as consents signal
+    participant Svc as Ulabase service
 
-    M->>RAP: render with config.apiBaseUrl and config.onError = consentsOnError
-    RAP->>A: mount
-    A->>A: isValidApiBaseUrl check
-    alt apiConfigured is false
-        A-->>A: render ConfigPage
-    else apiConfigured is true
-        A->>A: consumeFragmentToken()
-        A->>RR: useRoutes(routes) returns element
-        A->>CG: render ConsentsGate wrapping element
-        CG->>CS: subscribe to blocked state
-        RAP-->>CS: on 451 error calls consentsOnError
-        CS-->>CG: setBlocked(true) triggers overlay
+    Main->>Kit: mount RhAuthProvider with apiBaseUrl and onError
+    Kit->>App: mount
+    App->>App: isValidApiBaseUrl on environment.apiUrl
+    alt not a valid service address
+        App-->>App: render ConfigPage with no routes
+    else configured
+        App->>App: consume fragment token and signup marker
+        App->>Router: resolve the feature flag gated route tree
+        App->>Gate: wrap the routed element
+        Kit->>Svc: session restore via /users/me
+        alt consents not accepted
+            Svc-->>Kit: 451
+            Kit->>Sig: consentsOnError raises the blocked flag
+            Sig->>Gate: notification shows the acceptance overlay
+        else session restored
+            Svc-->>Kit: 200 with user and teams
+        end
     end
 ```
 
-Bootstrap sequence from `main.tsx` through auth provider, config validation, consents gate, and route rendering.
+Boot sequence from `main.tsx` through the auth provider, config check, routed tree and consents overlay, ending at the 451 boundary the service enforces.
 
 ## Component Tree
 
@@ -59,12 +87,13 @@ Bootstrap sequence from `main.tsx` through auth provider, config validation, con
   <BrowserRouter>
     <RhAuthProvider config={{ apiBaseUrl, onError: consentsOnError }}>
       <App />                         ← fragment token capture + config gate
-        ├── <ConfigPage />            ← if apiUrl is invalid (early return)
+        ├── <ConfigPage />            ← if apiUrl is invalid (early return, routes emptied)
         └── <ConsentsGate>            ← wraps route output; shows overlay on 451
               └── useRoutes(routes)   ← React Router route tree
+                    ├── Welcome (public) at '/' and at catch-all '*' → signed-in users go on to /home
                     ├── PublicGuard → Login / Signup / Verify / ForgotPassword / ResetPassword
-                    ├── Accept (no guard — works signed-in or out)
-                    └── AuthGuard → Shell (authenticated frame)
+                    ├── Accept (no guard) at 'auth/activate' and 'invitations/accept'
+                    └── AuthGuard → Shell (authenticated frame, no path of its own)
                           └── <Outlet /> → Home / Teams / NewTeam / TeamDetail / Account
     </RhAuthProvider>
   </BrowserRouter>
@@ -118,11 +147,40 @@ The entrypoint is `src/main.tsx`, which renders `<RhAuthProvider>` from `@ulabas
 - **`auth.updateProfile({ firstName, lastName })`** — update user profile
 - **`auth.changePassword(currentPassword, newPassword)`** — change password
 
+### Consents
+
+- **`auth.acceptConsents()`** — record acceptance of the current Terms of Service and Privacy Policy (the versions and timestamp are stamped server-side)
+
 ### Data Access
 
 - **`auth.api(path)`** — authenticated `fetch` wrapper; attaches the bearer token automatically and rejects non-2xx responses as `ApiError({ status, message })`. Use this for your app's own collections — see [Auth & Teams](../domain/auth-and-teams.md#reading-your-own-data).
 
 Token management (`setToken`, `scheduleRefresh`) is also provided by the kit and is called during [fragment token capture](#fragment-token-capture).
+
+All of this is kit behavior, not starter code: the pages only call the `useAuth()` surface and implement no auth logic of their own.
+
+## Fragment Token Capture
+
+After an OAuth redirect, the auth provider returns the access token in the URL **fragment** (`#access_token=...`). `App.tsx` calls `consumeFragmentToken()` on mount:
+
+1. Reads `window.location.hash`
+2. Extracts `access_token` from the fragment parameters
+3. Calls `setToken(accessToken)` and `scheduleRefresh({ apiBaseUrl })`
+4. Also checks for `?flow=signup` query param and sets the `justSignedUp` flag (via `src/just-signed-up.ts`)
+5. Cleans the URL with `history.replaceState` — the fragment and the `flow` parameter are dropped, any other query string is kept
+
+This runs once on app load, inside a `useEffect` with an empty dependency array, and only when the API URL is configured.
+
+## Config Gating
+
+`App.tsx` validates `environment.apiUrl` with `isValidApiBaseUrl()` from the kit. If the URL is not a valid Ulabase service address:
+
+- The routes array passed to `useRoutes()` is replaced with `[]`, so nothing can match
+- A `<ConfigPage>` is rendered instead of the route tree (and therefore instead of `ConsentsGate`)
+- An error is logged to the console
+- The app is effectively locked until `apiUrl` is fixed
+
+This prevents confusing failures when someone clones the repo but forgets to configure the service URL.
 
 ## Consents Gate
 
@@ -147,7 +205,7 @@ On mount, it subscribes to `consents-signal`. When `blocked` is `true`, it repla
 
 1. Checkboxes for Terms of Service and Privacy Policy
 2. An "I accept" button that calls `auth.acceptConsents()`, then branches based on the current URL:
-   - If the user is on an auth page (e.g. `/auth/login`), the gate redirects to `/` via `window.location.assign('/')` — the login itself was refused with 451, so the app must restart from its home
+   - If the user is on an `/auth` page (e.g. `/auth/login`), the gate redirects to `/` via `window.location.assign('/')` — the login itself was refused with 451, so the app must restart from its home
    - Otherwise, it calls `auth.checkSession()` to reload the session with a fresh token and clears the blocked flag
 3. A "Sign out" button that clears the blocked flag and calls `auth.logout()`
 
@@ -155,7 +213,7 @@ The overlay is user experience, not enforcement: removing it with devtools does 
 
 ## Routing Strategy
 
-Routes are defined in `src/routes.tsx` using React Router v6's `RouteObject[]` array with `useRoutes()`. Key design decisions:
+Routes are defined in `src/routes.tsx` using React Router's `RouteObject[]` array with `useRoutes()`. Key design decisions:
 
 ### Lazy Loading
 
@@ -184,6 +242,20 @@ const { emailRegistration, passwordReset, oauthLogin, teamInvitations } = enviro
 
 A flag that is `false` removes both the route and the corresponding UI (links, buttons) from the app.
 
+### Public and Signed-In Surfaces
+
+The public first page is `Welcome`, served at `/` and at the catch-all `'*'`. It says what the app is and what service it runs on; a signed-in user who lands there is sent on to `/home`. The app itself lives in `Shell`, an `AuthGuard`-wrapped layout route with no path of its own — its children keep theirs:
+
+| Path | Page |
+|------|------|
+| `home` | Home |
+| `teams` | Teams |
+| `teams/new` | NewTeam |
+| `teams/:id` | TeamDetail |
+| `account` | Account |
+
+The invitation `Accept` page is registered at both `auth/activate` (the link the service emails a new user) and `invitations/accept` (the link for an existing user). Neither path has a guard, because the invitee may be signed out or not have an account yet.
+
 ### Route Guards
 
 | Guard | Behavior |
@@ -191,36 +263,23 @@ A flag that is `false` removes both the route and the corresponding UI (links, b
 | `PublicGuard` | Renders children only when the user is **not** authenticated; redirects to `/` if already logged in |
 | `AuthGuard` | Renders children only when the user **is** authenticated; redirects to `/auth/login` if not |
 
-`Accept` (invitation page) has **no guard** — it works whether the user is signed in or out, which is required because invitation links are opened from email.
+## Environment and Service Setup
 
-### Catch-All
+`src/environments/environment.ts` is the single place the app states its service address and feature flags:
 
-`{ path: '*', element: <Home /> }` redirects any unknown path to the home page (which itself is behind `AuthGuard`).
+- **`apiUrl`** — `VITE_API_URL` as Vite read it from the mode's env file (`.env.development` for `npm run dev`, `.env.production` for `npm run build`); empty shows the ConfigPage.
+- **`features`** — `emailRegistration`, `passwordReset`, `oauthLogin`, `oauthProviders`, `teamInvitations`. These drive the route table and the UI, and are documented in [Auth & Teams](../domain/auth-and-teams.md#feature-flags).
 
-## Fragment Token Capture
+The same module is the only place these are stated, and `ulabase.setup.ts` imports it and derives the service's toggles from it: `registration` and `verification` from `emailRegistration`, `password-reset` from `passwordReset`, `invitations` from `teamInvitations`, `oauth` from `oauthLogin`. Because the mapping is derivation rather than a second list kept in step by hand, the app's flags and the service's Features toggles cannot drift — turn a flag off in `environment.ts` and re-run the setup, and it goes off on the service too. This matters because a server feature that is off answers unauthenticated callers with `403`, which is exactly what a button rendered against a stale flag would hit.
 
-After an OAuth redirect, the auth provider returns the access token in the URL **fragment** (`#access_token=...`). `App.tsx` calls `consumeFragmentToken()` on mount:
+The import works outside Vite on purpose: `environment.ts` dereferences `import.meta.env` behind an optional chain, so the module also loads in Node, where `ulabase.setup.ts` runs and `import.meta.env` does not exist.
 
-1. Reads `window.location.hash`
-2. Extracts `access_token` from the fragment parameters
-3. Calls `setToken(accessToken)` and `scheduleRefresh({ apiBaseUrl })`
-4. Also checks for `?flow=signup` query param and sets the `justSignedUp` flag (via `src/just-signed-up.ts`)
-5. Cleans the URL with `history.replaceState` to remove the hash and query params
-
-This runs once on app load, inside a `useEffect` with an empty dependency array.
-
-## Config Gating
-
-`App.tsx` validates `environment.apiUrl` with `isValidApiBaseUrl()` from the kit. If the URL is not a valid Ulabase service address:
-
-- A `<ConfigPage>` is rendered instead of the route tree (and therefore instead of `ConsentsGate`)
-- An error is logged to the console
-- The app is effectively locked until `apiUrl` is fixed
-
-This prevents confusing failures when someone clones the repo but forgets to configure the service URL.
+`ulabase.setup.ts` is the service's configuration source of truth. Every step is a check and an apply, so a re-run against an already configured service writes nothing and reports each step satisfied, and `--dry-run` answers "what is this service missing?". The steps install the `accounts` feature, set branding, sync the derived feature flags and the frontend URLs into the accounts config, optionally install Google OAuth credentials, register the app origin on the origin allowlist, and finally the exported `appPointsAtService` writes the service's URL as `VITE_API_URL` into the run's `.env.<env>` file — which is what `environment.ts` reads. The full step list is in [Service Setup](../operations/service-setup.md).
 
 ## See Also
 
 - [Auth & Teams](../domain/auth-and-teams.md) — detailed auth flows, team management, and feature flag definitions
-- [Operations & Runbook](../operations/runbook.md) — how to configure `environment.ts` and the styling system
+- [Service Setup](../operations/service-setup.md) — how `ulabase.setup.ts` configures the service from the same feature flags
+- [Operations & Runbook](../operations/runbook.md) — environment configuration, styling, and consents-gate operations
+- [Quickstart](../quickstart.md) — get the app running against a service
 - [Source Map](../source-map.md) — file-by-file inventory

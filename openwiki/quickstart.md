@@ -1,11 +1,11 @@
 ---
 type: Guide
 title: Ulabase Starter — React Quickstart
-description: Quickstart guide for the Ulabase React starter. Covers what the repo provides, how to set it up (basic or with the consents gate), and where to find documentation on architecture, domain logic, operations, and testing.
+description: Task-routing entry point for the Ulabase React starter. Covers what the app provides, the two first screens, how to run it with npx ulabase app new or the manual clone and setup path, key package versions, feature flags, the route map, and which wiki page to read next.
 tags: [quickstart, react, ulabase, starter]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-19T17:44:44.189Z
+    at: 2026-11-28T16:15:16.279Z
 sources:
   - id: openwiki-source-5093b074f16e0b77479219b2
     resource: repo://package-lock.json
@@ -19,6 +19,8 @@ sources:
     resource: repo://src/environments/environment.ts
   - id: openwiki-source-218c8734c88d36610ad967a5
     resource: repo://src/pages/auth/oauth-buttons/OAuthButtons.tsx
+  - id: openwiki-source-fe7b9566bc8a38c8c5fe27c8
+    resource: repo://src/pages/home/Home.tsx
   - id: openwiki-source-25246136842acdbaf0ab42fd
     resource: repo://src/pages/invitations/accept/Accept.tsx
   - id: openwiki-source-d246777daf29ea6fdf9f8b53
@@ -27,13 +29,15 @@ sources:
     resource: repo://src/pages/teams/new/NewTeam.tsx
   - id: openwiki-source-d5277d8efe8978259c7811b5
     resource: repo://src/pages/teams/Teams.tsx
+  - id: openwiki-source-99507e9e04f5f6ea89671cc7
+    resource: repo://src/pages/welcome/Welcome.tsx
   - id: openwiki-source-07aa4341cebe71bfc8fd2890
     resource: repo://src/routes.tsx
   - id: openwiki-source-c1d5327fe44e08cda82fcf83
     resource: repo://ulabase.setup.consents.ts
   - id: openwiki-source-34f568b222540eb11aa44859
     resource: repo://ulabase.setup.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-19T17:44:44.189Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
 ---
 
 # Ulabase Starter — React Quickstart
@@ -56,28 +60,65 @@ There is no server of yours to write, deploy, or pay for.
 - **Authenticated shell** with placeholder for your app content
 - **Lazy-loaded routes** with code splitting
 
+## The two first screens
+
+**The public Welcome page at `/`** ([src/pages/welcome/Welcome.tsx](../src/pages/welcome/Welcome.tsx)) is
+what a signed-out visitor sees. It says what the app is, shows the Ulabase service it is connected
+to (service id, address, and a live `/ping` status check), documents the docs MCP server at
+`https://d0c5a1.ulabase.app/mcp` so a coding agent can read the Ulabase API while it changes the
+app, and lists the "make it yours" steps. It is a placeholder for your own first page.
+
+**The signed-in Home at `/home`** ([src/pages/home/Home.tsx](../src/pages/home/Home.tsx)) is the
+post-sign-in screen inside the authenticated frame: a feature grid whose on/off badges come from
+the current feature flags, and a "Fetch `/demo`" walkthrough of `auth.api()` — no setup steps of
+its own. Replace it with your content.
+
+Routing ([src/routes.tsx](../src/routes.tsx)): `/` renders Welcome, the catch-all `*` renders
+Welcome too, and a signed-in user who lands on `/` is sent on to `/home`. The signed-in app itself
+lives under `AuthGuard` → `Shell` with `home`, `teams`, `teams/new`, `teams/:id`, and `account`
+children.
+
 ## Quick Setup
 
-Two paths, one app. Choose based on whether you need the consents gate.
+Two paths, one app.
 
 ```mermaid
 flowchart TD
-    A["Clone & npm install"] --> B["Edit environment.ts"]
-    B --> C{"Need consents gate?"}
-    C -- No --> D["ulabase setup --srv id"]
-    C -- Yes --> E["ulabase setup --srv id --file ulabase.setup.consents.ts"]
-    D --> F["npm run dev"]
-    E --> F
+    S["npx ulabase app new --name my-app --starter react"] --> R["npm run dev"]
+    M1["Clone and npm install"] --> M2["Create a free Ulabase service"]
+    M2 --> C{"Need consents gate?"}
+    C -- No --> D["ulabase setup --srv srvId"]
+    C -- Yes --> E["ulabase setup --srv srvId --file ulabase.setup.consents.ts"]
+    D --> R
+    E --> R
 ```
 
-The two setup paths through the Ulabase CLI. Both are idempotent check-then-apply.
+The short path and the manual path through the Ulabase CLI. Both are idempotent check-then-apply.
 
 ### Prerequisites
 
 1. A **free Ulabase service** — [create one at ulabase.com](https://ulabase.com).
 2. [Node.js](https://nodejs.org) 22.18 or later (it runs the TypeScript setup file).
 
-### 1. Clone and install
+### The short way
+
+```bash
+npx ulabase login --new-token
+npx ulabase app new --name my-app --starter react
+cd my-app
+npm run dev
+```
+
+`app new` downloads this starter into the folder `my-app` and installs its packages. It asks which
+of your services the app uses, sets that service up and writes its address into the app. No account
+or no service yet? `npx ulabase signup` and `npx ulabase srv new` open the pages where you create
+them.
+
+### The manual way
+
+The steps below do the same by hand.
+
+#### 1. Clone and install
 
 ```bash
 git clone https://github.com/ulabase/starter-react.git
@@ -85,38 +126,27 @@ cd starter-react
 npm install
 ```
 
-### 2. Point to your service
+#### 2. Create a service
 
-Create a free service at [ulabase.com](https://ulabase.com). Its id is the six characters at
-the start of its URL — that is the `<srvId>` below.
+Create a **free service** at [ulabase.com](https://ulabase.com). Its id is the six characters at the
+start of its URL: you give it to the setup below.
 
-The app reads its service URL from `src/environments/environment.ts`:
-
-```ts
-apiUrl: 'https://xxxxxx.ulabase.app',
-```
-
-`ulabase setup` writes that line for you (its final step rewrites only the `apiUrl` line).
-If you paste the URL in yourself, keep the local edit out of `git status` with:
-
-```bash
-git update-index --assume-unchanged src/environments/environment.ts
-```
-
-> Use the URL of **your service**, not `api.ulabase.com`. That second one is Ulabase's own
-> control panel, and pointing the app at it makes every request fail.
-
-### 3. Set the service up
+#### 3. Set the service up
 
 The app needs things of its service: the accounts feature installed, sign-up and password reset
-switched on, your origin allowed to call it. The `ulabase` CLI puts them there from a setup file
-in this repo, so there is no console checklist to follow.
+switched on, your origin allowed to call it. `ulabase` puts them there from a file in this repo, so
+there is no console checklist to follow.
 
 ```bash
 npm install -g ulabase
 ulabase login                              # paste a token from ulabase.com
 ulabase setup --srv <srvId>                # uses ulabase.setup.ts by default
 ```
+
+The last step writes the service URL into `.env.development` (`VITE_API_URL`), the file `npm run dev`
+reads, so the app talks to it when you start it. The production build reads `.env.production`:
+`ulabase setup --srv <prodSrvId> --env production` writes the URL of your production service there.
+One service address per environment; commit both files when you publish your app.
 
 `<srvId>` is the six-character id of your service — the first label of its URL. Every step is a
 check and an apply, so running it twice writes nothing. `--dry-run` tells you what a service is
@@ -131,7 +161,7 @@ missing without touching it.
 | Accounts configured to match the app | Derives the server toggles from `environment.ts` (`registration` and `verification` from `emailRegistration`, `password-reset`, `invitations`, `oauth`) and sets `frontend-url` / `frontend-app-url` to `APP_URL` (default `http://localhost:5173`) |
 | Google OAuth credentials | When `oauthLogin` is on and `google` is in `oauthProviders`, ensures `client-id` and `client-secret` are set (read from `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` only when the service does not already hold them) |
 | App origin allowed | Installs `origin-allowlist` and adds the app URL to `allowed-origins` (added, never replaced) |
-| App points at the service | Rewrites only the `apiUrl` line in `src/environments/environment.ts` with the service URL — last on purpose, so a half-finished setup still shows the config screen |
+| App points at the service | Writes only the `VITE_API_URL` line of the run's `.env.<env>` file (`.env.development` by default, `.env.production` with `--env production`) with the service URL — last on purpose, so a half-finished setup still shows the config screen |
 
 Feature flags in `environment.ts` are the single source of truth — the setup reads them and
 configures the service to match. Re-running after changing flags keeps the two in sync.
@@ -171,7 +201,7 @@ For a full walkthrough of the consents gate (server-side enforcement, client-sid
 version management), see [Auth & Teams](domain/auth-and-teams.md) and
 [Service Setup](operations/service-setup.md).
 
-### 4. Start it
+#### 4. Start it
 
 ```bash
 npm run dev
@@ -219,6 +249,29 @@ GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… ulabase setup --srv <srvId>
 `oauthProviders` shows the button; GitHub's OAuth client credentials are not read by the setup
 file and must be configured on the service itself.
 
+## Key Dependencies
+
+Two layers, and they are not the same numbers. `package.json` holds the *declared ranges*;
+`package-lock.json` holds the *locked versions* that `npm install` actually resolves. Read the
+locked column when you care about what runs.
+
+| Package | Kind | Declared (`package.json`) | Locked (`package-lock.json`) | Role |
+|---------|------|---------------------------|------------------------------|------|
+| `@ulabase/kit-react` | dependency | `^0.16.0` | `0.16.0` | Auth provider (`RhAuthProvider`), guards (`AuthGuard`, `PublicGuard`), `useAuth()` hook, token management |
+| `react` | dependency | `^19.3.1` | `19.3.1` | UI framework |
+| `react-dom` | dependency | `^19.3.1` | `19.3.1` | React renderer for the web |
+| `react-router-dom` | dependency | `^7.18.7` | `7.18.7` | Routing with `useRoutes`, lazy loading, nested routes |
+| `@ulabase/cli` | devDependency | `^0.16.0` | `0.16.0` | `ulabase` CLI for declarative service setup (`ulabase setup --srv <srvId>`) |
+| `vite` | devDependency | `^8.4.0` | `8.4.0` | Build tool and dev server |
+| `vitest` | devDependency | `^5.1.2` | `5.1.2` | Test runner |
+| `typescript` | devDependency | `~5.6.0` | `5.6.3` | Type-checker used by `npm run build` |
+
+**Note:** `@ulabase/kit` (framework-agnostic auth logic and API client) is a transitive
+dependency — pulled in by both `@ulabase/kit-react` and `@ulabase/cli`, each of which pins it at
+exactly `0.16.0` — and is not listed directly in `package.json`. The lockfile resolves a single
+`node_modules/@ulabase/kit` entry at `0.16.0`, so that is the kit version present in
+`node_modules`, whatever the `^0.16.0` ranges suggest.
+
 ## Project Structure
 
 ```
@@ -233,11 +286,12 @@ src/
   consents-signal.ts      ← Module-level 451 flag (get/set/subscribe) + the onError handler that raises it
   ConsentsGate.tsx        ← The blocking overlay, mounted at the app root
   environments/
-    environment.ts        ← apiUrl + feature flags
+    environment.ts        ← apiUrl (from VITE_API_URL) + feature flags
   ui/alert/               ← Shared feedback component
   pages/
+    welcome/              ← Public first page at '/' — replace with yours
     shell/                ← Authenticated frame: header, nav, user menu, theme toggle
-    home/                 ← Getting-started showcase with feature flags grid and auth.api() demo — replace with your content
+    home/                 ← Signed-in first screen at '/home': feature flags grid and auth.api() demo — replace with your content
     auth/                 ← login, signup, verify, forgot/reset password, OAuth buttons
     invitations/accept/   ← One page on two routes (/auth/activate, /invitations/accept), three flows (new user, logged-in, missing params)
     teams/                ← list, detail (members/invites/settings), new
@@ -251,33 +305,11 @@ public/
 | If you want to know… | Go to |
 |----------------------|--------|
 | How the app is wired — bootstrap, auth provider, routing, fragment token capture, config gating, ConsentsGate placement | [Architecture Overview](architecture/overview.md) |
-| What each source file does | [Source Map](source-map.md) |
 | How authentication, teams, invitations, and the consents gate work end to end | [Auth & Teams](domain/auth-and-teams.md) |
-| How `ulabase.setup.ts` and `ulabase.setup.consents.ts` configure the service, and how to re-run them | [Service Setup with Ulabase CLI](operations/service-setup.md) |
-| How to publish new Terms/Privacy versions, diagnose permanently-blocked users, and fix origin or feature-flag drift | [Operations & Runbook](operations/runbook.md) |
-| What to test with Vitest — and what the setup files' check/apply already covers | [Testing Guidance](testing/guidance.md) |
-
-## Key Dependencies
-
-Two layers, and they are not the same numbers. `package.json` holds the *declared ranges*;
-`package-lock.json` holds the *locked versions* that `npm install` actually resolves. Read the
-locked column when you care about what runs.
-
-| Package | Kind | Declared (`package.json`) | Locked (`package-lock.json`) | Role |
-|---------|------|---------------------------|------------------------------|------|
-| `@ulabase/kit-react` | dependency | `^0.14.0` | `0.14.1` | Auth provider (`RhAuthProvider`), guards (`AuthGuard`, `PublicGuard`), `useAuth()` hook, token management |
-| `react` | dependency | `^18.3.0` | `18.3.1` | UI framework |
-| `react-dom` | dependency | `^18.3.0` | `18.3.1` | React renderer for the web |
-| `react-router-dom` | dependency | `^6.28.0` | `6.30.4` | Routing with `useRoutes`, lazy loading, nested routes |
-| `@ulabase/cli` | devDependency | `^0.14.0` | `0.14.1` | `ulabase` CLI for declarative service setup (`ulabase setup --srv <srvId>`) |
-| `vite` | devDependency | `^6.0.0` | `6.4.3` | Build tool and dev server |
-| `vitest` | devDependency | `^2.0.0` | `2.1.9` | Test runner |
-
-**Note:** `@ulabase/kit` (framework-agnostic auth logic and API client) is a transitive
-dependency — pulled in by both `@ulabase/kit-react` and `@ulabase/cli`, each of which pins it at
-exactly `0.14.1` — and is not listed directly in `package.json`. The lockfile resolves a single
-`node_modules/@ulabase/kit` entry at `0.14.1`, so that is the kit version present in
-`node_modules`, whatever the `^0.14.0` ranges suggest.
+| How `ulabase.setup.ts` and `ulabase.setup.consents.ts` configure the service, and how to re-run them per environment | [Service Setup](operations/service-setup.md) |
+| Day-to-day operations: dev/build/preview scripts, re-running setup, per-environment service addresses, and the failure modes below | [Runbook](operations/runbook.md) |
+| What to verify manually and which invariants to preserve when editing routes, setup files, or the gate | [Testing Guidance](testing/guidance.md) |
+| What each source file does | [Source Map](source-map.md) |
 
 ## Something not working?
 
@@ -297,6 +329,6 @@ your `PATH`. `type -a ulabase` shows both.
 
 ## Backlog
 
-- **No test files exist** — Vitest is configured but no `.test.ts` or `.spec.ts` files have been written. Source anchor: `package.json` → `"test": "vitest"`. Deferred because the project is in its initial commit phase.
+- **No test files exist** — Vitest is configured but no `.test.ts` or `.spec.ts` files have been written. Source anchor: `package.json` → `"test": "vitest"`. See [Testing Guidance](testing/guidance.md) for the manual matrix to exercise instead.
 - **Account page** (`pages/account/Account.tsx`) provides profile and password management — extend as needed.
 - **Additional OAuth providers** — the UI can show a button for any provider in `oauthProviders`, but setup provisions Google credentials only; other providers need service-side configuration. See the Feature Flags section above.

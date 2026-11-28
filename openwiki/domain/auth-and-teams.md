@@ -5,7 +5,7 @@ description: Detailed documentation of authentication flows (login, signup, OAut
 tags: [auth, teams, invitations, oauth, feature-flags, consents, domain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T15:22:25.445Z
+    at: 2026-11-28T16:15:16.279Z
 sources:
   - id: openwiki-source-4e7cd7f381c92e8c5d89f5c1
     resource: repo://NOTES.md
@@ -39,7 +39,7 @@ sources:
     resource: repo://src/routes.tsx
   - id: openwiki-source-c1d5327fe44e08cda82fcf83
     resource: repo://ulabase.setup.consents.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T15:22:25.445Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
 ---
 
 # Auth & Teams
@@ -249,7 +249,7 @@ The setup file [`ulabase.setup.consents.ts`](../../ulabase.setup.consents.ts) cr
 - **`subscribe(listener)`** — registers a callback; returns an unsubscribe function.
 - **`isBlocked()`** — reads the current flag.
 
-Session restoration errors are absorbed by the provider (`checkSession().catch(() => null)`) to keep the app usable when the user is simply signed out. `consentsOnError` is the only hook that sees *why* the session check failed — without it, "blocked by consents" and "not signed in" are indistinguishable. `package-lock.json` resolves `@ulabase/kit` and `@ulabase/kit-react` at 0.14.1 (`package.json` declares `^0.14.0`); the 0.14.1 bump is credited with letting the session check outlast a rate-limit window — kit-side timing this app does not configure.
+Session restoration errors are absorbed by the provider (`checkSession().catch(() => null)`) to keep the app usable when the user is simply signed out. `consentsOnError` is the only hook that sees *why* the session check failed — without it, "blocked by consents" and "not signed in" are indistinguishable. `package.json` declares `@ulabase/kit-react` at `^0.16.0`; `package-lock.json` resolves `@ulabase/kit` and `@ulabase/kit-react` at `0.16.0`.
 
 ### Client-Side Overlay
 

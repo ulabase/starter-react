@@ -4,6 +4,10 @@ title: Source Map
 description: File-by-file inventory of the Ulabase React starter, mapping every repository file to its purpose and cross-referencing the wiki pages that explain it.
 tags: [source-map, reference, files]
 sources:
+  - id: openwiki-source-85884d40cc08e6bac4704a9c
+    resource: repo://.env.development
+  - id: openwiki-source-a2259ae012f6ff709bd17d1d
+    resource: repo://.env.production
   - id: openwiki-source-da4c48207f961ff0d7aa1fff
     resource: repo://.github/openwiki-retry.mjs
   - id: openwiki-source-47f38fcb8c1752310057a5c1
@@ -32,20 +36,24 @@ sources:
     resource: repo://src/pages/auth/login/Login.tsx
   - id: openwiki-source-599eb255d8fa329c9092fdcb
     resource: repo://src/pages/auth/verify/Verify.tsx
+  - id: openwiki-source-fe7b9566bc8a38c8c5fe27c8
+    resource: repo://src/pages/home/Home.tsx
   - id: openwiki-source-25246136842acdbaf0ab42fd
     resource: repo://src/pages/invitations/accept/Accept.tsx
   - id: openwiki-source-e31f18ccf81f23fb0b5d1a06
     resource: repo://src/pages/teams/detail/TeamDetail.tsx
+  - id: openwiki-source-99507e9e04f5f6ea89671cc7
+    resource: repo://src/pages/welcome/Welcome.tsx
   - id: openwiki-source-07aa4341cebe71bfc8fd2890
     resource: repo://src/routes.tsx
   - id: openwiki-source-c1d5327fe44e08cda82fcf83
     resource: repo://ulabase.setup.consents.ts
   - id: openwiki-source-34f568b222540eb11aa44859
     resource: repo://ulabase.setup.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-19T17:44:44.189Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-19T17:44:44.189Z
+    at: 2026-11-28T16:15:16.279Z
 ---
 
 # Source Map
@@ -56,11 +64,13 @@ Complete inventory of repository files. Each entry states what the file is for a
 
 | File | Purpose | See Also |
 |------|---------|----------|
-| `package.json` | Project metadata, scripts (`dev`, `build` (`tsc -b && vite build`), `preview`, `test`), dependencies (`@ulabase/kit-react` at `^0.14.0`, `react`, `react-dom`, `react-router-dom`), and dev dependencies (`@ulabase/cli` at `^0.14.0`, `@vitejs/plugin-react`, `typescript`, `vite`, `vitest`, `@types/react`, `@types/react-dom`). | [Operations](operations/runbook.md) |
+| `package.json` | Project metadata, scripts (`dev`, `build` (`tsc -b && vite build`), `preview`, `test`), dependencies (`@ulabase/kit-react` at `^0.16.0` for authentication and multi-tenancy, `react` 19, `react-dom`, `react-router-dom`), and dev dependencies (`@ulabase/cli` at `^0.16.0` for the declarative service setup, plus `@vitejs/plugin-react`, `typescript`, `vite` 8, `vitest` 5, `@types/react`, `@types/react-dom`). | [Operations](operations/runbook.md) |
 | `package-lock.json` | npm lockfile — do not edit manually. | — |
 | `tsconfig.json` | TypeScript config: ES2020 target, ESNext modules, `moduleResolution: bundler`, `allowImportingTsExtensions`, `jsx: react-jsx`, `noEmit` (Vite compiles), `strict`, `noUnusedLocals`/`noUnusedParameters`. Includes only `src`. | — |
 | `vite.config.ts` | Vite config: minimal — just the `@vitejs/plugin-react` plugin. | [Testing](testing/guidance.md) |
 | `index.html` | SPA shell: `<div id="root">` and a single module script pointing at `/src/main.tsx`. | [Architecture](architecture/overview.md) |
+| `.env.development` | Vite env for `npm run dev`: holds `VITE_API_URL`, the service address the app calls. Empty in the starter; `npx ulabase setup --srv <id>` writes it. | [Operations](operations/runbook.md) |
+| `.env.production` | Vite env for `npm run build`: same `VITE_API_URL` key; `npx ulabase setup --srv <id> --env production` writes it. | [Operations](operations/runbook.md) |
 | `.gitignore` | Ignores `node_modules`, `dist`, `tsconfig.tsbuildinfo`, `*.local`, `.DS_Store`. | [Operations](operations/runbook.md) |
 | `LICENSE` | MIT license. | — |
 | `README.md` | Human-facing introduction: what the starter contains, how to run it, and the Google sign-in walkthrough referenced by `environment.ts`. | [Quickstart](quickstart.md) |
@@ -74,14 +84,14 @@ Complete inventory of repository files. Each entry states what the file is for a
 |------|---------|----------|
 | `src/main.tsx` | React root creation. Renders `<StrictMode>` → `<BrowserRouter>` → `<RhAuthProvider config={{ apiBaseUrl: environment.apiUrl, onError: consentsOnError }}>` → `<App />`, and imports `styles.css`. Passing `onError` is what lets a `451` raise the consents flag. | [Architecture](architecture/overview.md) |
 | `src/App.tsx` | Validates `environment.apiUrl` with `isValidApiBaseUrl()`, consumes the fragment token and `?flow=signup` marker on mount, then renders `ConfigPage` when the URL is invalid or the `useRoutes()` tree wrapped in `<ConsentsGate>`. | [Architecture](architecture/overview.md) |
-| `src/ConfigPage.tsx` | Setup wizard shown when `apiUrl` is not a valid `https://` service URL. Three guided steps: create a free service at `ulabase.com`, run `npx ulabase login` and `npx ulabase setup --srv <id>` from this folder, then reload. | [Operations](operations/runbook.md) |
-| `src/routes.tsx` | Route definitions as `RouteObject[]`: lazy-loaded page components inside `SuspenseWrapper`, `PublicGuard`/`AuthGuard` wrappers, and feature-flag conditional inclusion of signup, verify, forgot/reset-password and invitation routes. The invitation page is registered as `['auth/activate', 'invitations/accept']` (one path for a new user, one for an existing user), both rendering `<Accept />` with no guard. The catch-all `path: '*'` renders `<Home />`. | [Auth & Teams](domain/auth-and-teams.md) |
+| `src/ConfigPage.tsx` | "Connect your service" screen shown when `apiUrl` is not a valid `https://` service URL. Three guided steps: create a free service at `ulabase.com`, run `npx ulabase login` and `npx ulabase setup --srv <id>` from this folder (which writes the URL into `.env.development`), then reload. | [Operations](operations/runbook.md) |
+| `src/routes.tsx` | Route definitions as `RouteObject[]`: lazy-loaded page components inside `SuspenseWrapper`, `PublicGuard`/`AuthGuard` wrappers, and feature-flag conditional inclusion of signup, verify, forgot/reset-password and invitation routes. `/` renders `<Welcome />` (the public first page); the signed-in frame under `AuthGuard`/`Shell` serves `home`, `teams`, `teams/new`, `teams/:id` and `account`. The invitation page is registered as `['auth/activate', 'invitations/accept']` (one path for a new user, one for an existing user), both rendering `<Accept />` with no guard. The catch-all `path: '*'` also renders `<Welcome />`. | [Auth & Teams](domain/auth-and-teams.md) |
 
 ## Environment & Utilities
 
 | File | Purpose | See Also |
 |------|---------|----------|
-| `src/environments/environment.ts` | **Central config**: `apiUrl` (the Ulabase service URL, empty by default so the setup wizard shows) plus `features` (`emailRegistration`, `passwordReset`, `oauthLogin`, `oauthProviders`, `teamInvitations`). Read by the app, by `routes.tsx`, and by `ulabase.setup.ts`. | [Auth & Teams](domain/auth-and-teams.md), [Operations](operations/runbook.md) |
+| `src/environments/environment.ts` | **Central config**: `apiUrl` (the Ulabase service URL, read from `VITE_API_URL` that Vite loads from `.env.development`/`.env.production` per mode; empty by default so the connect-your-service screen shows) plus `features` (`emailRegistration`, `passwordReset`, `oauthLogin`, `oauthProviders`, `teamInvitations`). Read by the app, by `routes.tsx`, and by `ulabase.setup.ts` (which imports it in Node, where `import.meta.env` is undefined). | [Auth & Teams](domain/auth-and-teams.md), [Operations](operations/runbook.md) |
 | `src/just-signed-up.ts` | Module-level boolean with `isJustSignedUp()`/`setJustSignedUp()`. Set when `?flow=signup` is seen during fragment-token capture; `Shell` reads it once and clears it. | [Auth & Teams](domain/auth-and-teams.md) |
 | `src/oauth-url.ts` | `oauthUrl(provider)` builds `${environment.apiUrl}/auth/oauth/authorize/${provider}?noauthchallenge`. | [Auth & Teams](domain/auth-and-teams.md#oauth-login) |
 | `src/vite-env.d.ts` | Vite client type reference (`/// <reference types="vite/client" />`). | — |
@@ -92,7 +102,7 @@ Complete inventory of repository files. Each entry states what the file is for a
 |------|---------|----------|
 | `src/styles.css` | Global stylesheet: design tokens, reset/base styles, skin classes, utilities, page scaffolds. Explicitly a disposable default skin — replace or re-theme it. | [Operations](operations/runbook.md#design-system) |
 
-Page-level stylesheets live next to their components: `src/pages/shell/Shell.css`, `src/pages/home/Home.css`, `src/pages/account/Account.css`, `src/pages/teams/Teams.css`, `src/pages/teams/new/NewTeam.css`, `src/pages/teams/detail/TeamDetail.css`, `src/pages/auth/oauth-buttons/OAuthButtons.css`, and `src/ConsentsGate.css`. Each is imported by its sibling component.
+Page-level stylesheets live next to their components: `src/pages/shell/Shell.css`, `src/pages/welcome/Welcome.css`, `src/pages/home/Home.css`, `src/pages/account/Account.css`, `src/pages/teams/Teams.css`, `src/pages/teams/new/NewTeam.css`, `src/pages/teams/detail/TeamDetail.css`, `src/pages/auth/oauth-buttons/OAuthButtons.css`, and `src/ConsentsGate.css`. Each is imported by its sibling component.
 
 ## UI Components
 
@@ -101,6 +111,13 @@ Page-level stylesheets live next to their components: `src/pages/shell/Shell.css
 | `src/ui/alert/Alert.tsx` | Shared feedback banner. Props: `type` ("error"/"success"), `children`, `onClose`, `dismissible?` (default `true`), `autoDismiss?` (default `4000` ms; `0` disables). Uses `.form-error`/`.success-msg` hooks with `alert`/`status` ARIA roles. | [Auth & Teams](domain/auth-and-teams.md) |
 
 ## Page Components
+
+### Welcome (Public First Page)
+
+| File | Purpose | See Also |
+|------|---------|----------|
+| `src/pages/welcome/Welcome.tsx` | Public first page at `/` (also the catch-all): hero describing the starter, a "Connected to Ulabase" panel that pings `/ping` and shows the service id/address, a docs-MCP tab set for coding agents (Claude Code, Cursor, VS Code), a "What already works" grid, and a "Make it yours" step list. Signed-in users are redirected to `/home`. Replace it with your own first page. | [Quickstart](quickstart.md) |
+| `src/pages/welcome/Welcome.css` | Welcome page styles (imports `Home.css` and `Shell.css` for shared pieces). | — |
 
 ### Shell (Authenticated Frame)
 
@@ -113,8 +130,8 @@ Page-level stylesheets live next to their components: `src/pages/shell/Shell.css
 
 | File | Purpose | See Also |
 |------|---------|----------|
-| `src/pages/home/Home.tsx` | Getting-started page: welcome hero, feature-flag status grid derived from `environment.features` with links to team/account pages, customization guide, and an interactive `auth.api('/demo')` fetch demo. Also the catch-all route element. | [Auth & Teams](domain/auth-and-teams.md) |
-| `src/pages/home/Home.css` | Home page styles. | — |
+| `src/pages/home/Home.tsx` | Signed-in home inside the Shell frame: welcome hero with the user's first name, a feature-flag status grid derived from `environment.features` with links to team/account pages, and an interactive `auth.api('/demo')` fetch demo with instructions for creating the `demo` collection. | [Auth & Teams](domain/auth-and-teams.md) |
+| `src/pages/home/Home.css` | Home page styles (also reused by Welcome). | — |
 
 ### Auth Pages
 
@@ -166,7 +183,7 @@ Page-level stylesheets live next to their components: `src/pages/shell/Shell.css
 
 | File | Purpose | See Also |
 |------|---------|----------|
-| `ulabase.setup.ts` | Base declarative service configuration for `@ulabase/cli`. Every step has a `check` and an `apply` so re-runs are idempotent. It imports `environment.ts` and derives the server's `registration`/`verification`/`password-reset`/`invitations`/`oauth` flags from the app's feature flags. Steps in order: install the `accounts` feature (a 409 "already installed" is tolerated as success), set the branding name from `APP_NAME`, sync `frontend-url`/`frontend-app-url` and the derived feature flags into the accounts config, add Google OAuth credentials only when the app offers Google (resolved from the environment at apply time), and add the app origin to `origin-allowlist` (added, never replaced, so a service reached from several origins keeps them all). Exports `appPointsAtService`, a final step that rewrites only the `apiUrl` line of `environment.ts`. | [Service Setup](operations/service-setup.md) |
+| `ulabase.setup.ts` | Base declarative service configuration for `@ulabase/cli`. Every step has a `check` and an `apply` so re-runs are idempotent. It imports `environment.ts` and derives the server's `registration`/`verification`/`password-reset`/`invitations`/`oauth` flags from the app's feature flags. Steps in order: install the `accounts` feature (a 409 "already installed" is tolerated as success), set the branding name from `APP_NAME`, sync `frontend-url`/`frontend-app-url` and the derived feature flags into the accounts config, add Google OAuth credentials only when the app offers Google (resolved from the environment at apply time), and add the app origin to `origin-allowlist` (added, never replaced, so a service reached from several origins keeps them all). Exports `appPointsAtService`, a final step that rewrites only the `VITE_API_URL` line of the run's `.env.<env>` file (`.env.development` by default, `.env.production` with `--env production`). | [Service Setup](operations/service-setup.md) |
 | `ulabase.setup.consents.ts` | The same setup plus the consents gate. It imports `accounts` from `ulabase.setup.ts` and reuses `accounts.steps` (minus `appPointsAtService`), then adds six steps: store the user schema `userConsentsSchema` (compared canonically so an outdated schema shows as outstanding), attach it to the `/users` collection via the `/users/_meta` `jsonSchema.schemaId`, create the `userCanPatchOwnConsents` permission whose `mergeRequest` stamps `TOS_VERSION`/`PP_VERSION` and `@now` server-side, add the two `latestConsents/*` account claims to the auth config's `account-properties-claims`, install the `guards` feature, and install the `consentsGate` rule (status `451`, `on_error: allow`). Versions are constants, so publishing new terms means editing two strings and re-running. `appPointsAtService` runs last. | [Service Setup](operations/service-setup.md), [Auth & Teams](domain/auth-and-teams.md) |
 
 ## CI/CD
@@ -181,6 +198,6 @@ Page-level stylesheets live next to their components: `src/pages/shell/Shell.css
 
 ## Relationship Between Files
 
-- `src/environments/environment.ts` is the single source of truth for both sides: the app reads `apiUrl` and `features` at runtime, and `ulabase.setup.ts` imports the same module to derive server configuration. `ulabase.setup.ts` also rewrites the `apiUrl` line in place, so the file is both input and output of setup.
+- `src/environments/environment.ts` is where the app and the setup agree: the app reads `apiUrl` (from `VITE_API_URL`) and `features` at runtime, and `ulabase.setup.ts` imports the same module to derive server configuration. The exported `appPointsAtService` step writes the service URL into the run's `.env.<env>` file, which Vite loads and `environment.ts` reads via `import.meta.env` — so `environment.ts` is both input to setup (feature flags) and the consumer of its output (the URL the app calls).
 - `src/main.tsx` wires `consents-signal.ts` into the auth provider, and `src/App.tsx` positions `ConsentsGate` above the router — the two halves of the client gate.
-- `src/routes.tsx` is the only place that maps URLs to the page components under `src/pages/`, and its conditional entries are driven by the same `features` object.
+- `src/routes.tsx` is the only place that maps URLs to the page components under `src/pages/`, and its conditional entries are driven by the same `features` object. `/` and the catch-all both render `<Welcome />`; the signed-in pages live under the `AuthGuard`/`Shell` frame.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7e153fcd62a3b04d4f5c578d4f0fd4c589208a2224f7e9c8190b3f48172e1a4a",
+  "pageVersion": "sha256:730c46b1a8cbb5a1fa7b55afa044977733304814f6830db30db87290c0009c2e",
   "claims": [
     {
       "id": "claim_a5b443d1a24d4104a2cbaf3507b03062",
@@ -53,7 +53,7 @@
       "statement": "When the user clicks 'I accept' in the ConsentsGate overlay, the app calls auth.acceptConsents() which PATCHes /users with {\"consents\": []}, then renews the JWT (GET /token?renew=true), re-reads /users/me, and calls setUser(). The permission's mergeRequest stamps TOS_VERSION and PP_VERSION onto latestConsents and pushes to the consents history server-side — the client states nothing about which versions are being accepted. If the user is on an /auth path (e.g., login page), the component calls window.location.assign('/') to redirect home (the login page was blocked by 451 so authentication never completed). Otherwise it calls auth.checkSession() to reload the session with the user and their teams, then setBlocked(false) tears down the overlay. The renewal inside acceptConsents() is not optional: a JWT is a snapshot and the rule keeps blocking for the life of the old token.",
       "evidence": [
         {
-          "resource": "repo://NOTES.md#L154-L157",
+          "resource": "repo://NOTES.md#L156-L159",
           "version": "repo-lines-v1:sha256:db54d9285577c62e124e4802ab4da23afe5326d8c945b8efa87c66c1bf9ca632:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwNjdjODA0ZDEzNDRlODExZDVmNWRiODdhMjk5ZDcyZjg5MjI0YzFiY2VmYjNjODg5M2JkMTRmZTg2OTc3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYxMjAyMGZhMjY5N2MzYzBkNTc0YTI1NDFiYTE4MWUxZWJmMjY2MmM4MWJjODVlNjVkYzFjNDE5MjZkM2U5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMxY2E3ZjI0MWU3YjBiNzA2ZTM0MWJiMjc4YWIxMDAzYWZkZTkwNGQyYTc0MzQwMmI1NTJiMDQ2MDI5ZGMyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjAwYmVlMzZkMzVmZmExYTQ1ZjRlNzgxMTBjNzg3NjUwZGQ1YjgyYmM3M2IyNmJiOGFmNWNmNDM1NDcyZWUxNyJ9"
         },
         {
@@ -145,7 +145,7 @@
       "statement": "auth.api(path) is the authenticated fetch wrapper for application data collections. It attaches the bearer token automatically, rejects non-2xx responses as ApiError({status, message}), and accepts a path (not a full URL). A plain fetch to the same URL is unauthenticated and the service answers 401. A 451 from the consents rule or a 403 from an ACL is something you branch on rather than parse.",
       "evidence": [
         {
-          "resource": "repo://NOTES.md#L100-L131",
+          "resource": "repo://NOTES.md#L102-L133",
           "version": "repo-lines-v1:sha256:650971c638b92568c310f3e2c753635a22649114e907300480b3d0b835b0bcbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNGJhM2RlODVmZTQyYzRkOGE4ZGJjZjZlMzUzM2E5MjA5ZmYwYjYzNTk4OGJkZGZjYmI2NThlNzY2ZjM0YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOWM1Njk0NDA0ODZkNTUzZWU2MzUxMTAxMjFmMDdkMGRjY2YyYTc5OWFlNDUwOTdlNjcyMmI2N2NlNDY0NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YjhhNjg1MGIwNWM1NTU1NzE1MzM2NWM3YjQxNzVlYzBmZWQ5NzZkMmE4MWYwMWMwNDI1ODI4MTljZGIxOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjODZiM2QyOWE4MGMxNWExMTlkYzVkYzkyY2RmNDRjYWE5OWRhNjQ1ZGU0YmY2NmJhODcwY2I3ZmZmNDBmYmUifQ"
         }
       ]
@@ -159,7 +159,7 @@
           "version": "repo-lines-v1:sha256:28d5e9e2295ba2fe6e5e17ecbc6a786131787c9344f46a520767e4e5ae353cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NThiNjc3MzRmNDBmMzMyNzI3ZDc4ODgwYmM3NzY1NzQzODk5M2VhMjc5MzE4ODlkMGU3MTQ4YzA5NjAwNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZThjOTQwZDIyZGUzZjZkMmFhZmRlZWE4YWY0NjlhZDM4NTBjZWNhYThiMTdkZmI5ZTExNzZkZTlmNDMzMzkifQ"
         },
         {
-          "resource": "repo://src/routes.tsx#L114-L116",
+          "resource": "repo://src/routes.tsx#L125-L127",
           "version": "repo-lines-v1:sha256:cc3fc7f497912c36bb47a6f2f65d5b4717c2c89b9d932c903a0f2d113b4545b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVhNDgyZWMxYWU1MmE5OTIyN2FkZTkyMDkyZmY3N2FlYjRhNTBhNzU1MGE0YzhiYTkwMjJiY2EzNmQxNmQ1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzZDUzNWNlMzgwNjNkNmI0YzUxZDhjMzg2YTdmOWIzZTU4MGExNGExMGMwN2IxOThkZmFmMTljOTNhM2JmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNiZTcyNDdjYTA4OWE0YTk1MDBkNWFkMzMyNjI5OTMzYWYxYWE5MjkyNDc5NDY3NTJjYTg2ZTZjNTVlNzM4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIyMGNjNzBhNjUzZTZmZjI4ODRiMTcxMmU1MWVmNTIzN2UzODQ2NDMwOTY2OGExMzc5OTczZWJmYTNmYWU3MSJ9"
         }
       ]
@@ -226,25 +226,25 @@
     },
     {
       "id": "claim_9311efcb70434466a739f68a16a58bfa",
-      "statement": "package-lock.json resolves @ulabase/kit and @ulabase/kit-react at 0.14.1 while package.json declares ^0.14.0. The 0.14.1 kit bump is credited with letting the session check outlast a rate-limit window — kit-side timing this app does not configure. The provider absorbs session-restore failures (checkSession().catch(() => null)) so signed-out users stay usable.",
+      "statement": "package.json declares @ulabase/kit-react at ^0.16.0 and package-lock.json resolves @ulabase/kit and @ulabase/kit-react at 0.16.0. The provider absorbs session-restore failures (checkSession().catch(() => null)) so signed-out users stay usable — without consentsOnError, \"blocked by consents\" and \"not signed in\" would be indistinguishable.",
       "evidence": [
         {
-          "resource": "repo://package-lock.json#L1253-L1272",
-          "version": "repo-lines-v1:sha256:f840c454072ddadc668987c9b5aeede1b81f57ec9a77d939a24276ed8c577588:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlYTVkYjJhZmQ5MTc3Y2NlNzQwZWI3YzQyNmM1ZTg5YTVhZDVlYTc4OWZmZWY3NWNjNmQxZWQ4OWM1NDBiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlYTVkYjJhZmQ5MTc3Y2NlNzQwZWI3YzQyNmM1ZTg5YTVhZDVlYTc4OWZmZWY3NWNjNmQxZWQ4OWM1NDBiZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2MTljNmU1NzkwZWU4MWYyMGZiZTZiNTlhNTYxZmExMDNlNTg4ZTA5ZjEzNzg3YzdkOWFjMjM2YjExZDQ1NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNGQ2NWEwNTcyYWZmYzkzZDEyMDc1YWExODVlYThlNTI0NjI3OTEwY2ZlOGQ3ZmZmYTJlNDE4OWNmN2QxODQifQ"
+          "resource": "repo://NOTES.md#L174-L176",
+          "version": "repo-lines-v1:sha256:0527c1059716877673f955738f28e1cbb8ef45c1652d6b740e10620ee8b8491d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTljYmE4NGM5OTllNDc2YTYyNzQwMjgxYjY2NTVkMDdhODQ4NTMzZmIwYjdhODM0N2Q3YmU3ZmYxZWI3MTBjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA1MTFiNTQ1NGFiMmM4ZjAyNjI5NDg0M2E5YmYxZDg0MDA5ZDM2MWVlNWRhMWQxMjdmZDZkODJmMTczY2ZiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJlMGY1MThmZDM2MTFkOGU4NzA4YmIxZjQ2ZjJlMDhlODUzNjQ4Njc1NDc0OWZiMzhmMzllMjEyOGI4M2Y1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc3YjZhNjA2YTI5ZmVkNDczYjlmZmUyMWQxMjE1NGU4NzE1YWE1ZDc4YTdkMGQzYTczMmQ4ZDM0OGQ4MDcwMiJ9"
+        },
+        {
+          "resource": "repo://package-lock.json#L420-L432",
+          "version": "repo-lines-v1:sha256:5189f9d9935db018020aecbf37b6b909cc51050b7b5c3ee8b58097c221730945:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyOTIzMjY0NDNiODYwMTk0ZjdmZTVlZjgxOTQ2MjhhMjBlZWZhMmRkZjc4N2M3YjE2MWM5M2Y3NjhhYWE1ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMGIyMGZhYWM3NWMzNjYyMWNmZTFmYjM0ODM4YTVmYWQxYmEzYjM2NjFjYzRjM2E2NTVjZGRlODgyMGE4OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3N2M3MmNiMzhkNTRlMDRlOTZiMmMyMzRjNzNmMGU1NTQ3OGZjNzc4ZGExZTU4Yjg4Yzg3NGE1ZDA5ZjQ1M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNGQ2NWEwNTcyYWZmYzkzZDEyMDc1YWExODVlYThlNTI0NjI3OTEwY2ZlOGQ3ZmZmYTJlNDE4OWNmN2QxODQifQ"
         },
         {
           "resource": "repo://package.json#L13-L13",
-          "version": "repo-lines-v1:sha256:b567c6f0ef4cd54ebe1d3451176ed89bdd33cd2c31968ef2a71f07d68c67ea1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU2N2M2ZjBlZjRjZDU0ZWJlMWQzNDUxMTc2ZWQ4OWJkZDMzY2QyYzMxOTY4ZWYyYTcxZjA3ZDY4YzY3ZWExZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU2N2M2ZjBlZjRjZDU0ZWJlMWQzNDUxMTc2ZWQ4OWJkZDMzY2QyYzMxOTY4ZWYyYTcxZjA3ZDY4YzY3ZWExZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUzZTgyM2Y0NTI5YmY0NTRhOTkyMDQyODRmZTk0NWRmZGE5OWM5NzIyYzBlZDI4NzM0MzAxZDA3OWMwNjMwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGNkYTZmYzRiYjY4NTJhYzFjNzBlN2M0NjY3ZDQ4ZDhlZDZiYjNkZjJlOTVmNzliOGIyYTM3OTQ4NjgwYjhkZSJ9"
-        },
-        {
-          "resource": "repo://src/consents-signal.ts#L42-L48",
-          "version": "repo-lines-v1:sha256:afd42a6d0cd612788cc7cbdb836d177295f71f786c62788ea042ce1d60870dc3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVlM2FjOGZiYjhlNjkyZThlMTc2ZGNjOTBlOWEzOGYzYTU0Y2VlYjg1YWFmNGVkODkyYjZiNGU2YWVkMWVmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIxZjkyNTE4ZmVjMjdhMjk5NmY5MjE1YmMzOWNlZmVhMzM3OTRiNDk4NjkyNGIyN2Y2MTkwNDNiZDFlZmEzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ4NTlkMTFkZjc5NGFkOTMzZWZkNGQzOTBiNWUyZWM5MjBjODhkOGU2MTEwY2EyYzBlMWNmYzNmOGU3YWNhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCJ9"
+          "version": "repo-lines-v1:sha256:ac15b345752940e1b69dd04b7ba0903c26039c13323c0a1d6d9491d67fcd70c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxNWIzNDU3NTI5NDBlMWI2OWRkMDRiN2JhMDkwM2MyNjAzOWMxMzMyM2MwYTFkNmQ5NDkxZDY3ZmNkNzBjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxNWIzNDU3NTI5NDBlMWI2OWRkMDRiN2JhMDkwM2MyNjAzOWMxMzMyM2MwYTFkNmQ5NDkxZDY3ZmNkNzBjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUzZTgyM2Y0NTI5YmY0NTRhOTkyMDQyODRmZTk0NWRmZGE5OWM5NzIyYzBlZDI4NzM0MzAxZDA3OWMwNjMwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQ1Y2VhYWJmZDIwYjJhYTIzNjFjNTlhYzQzYjU4YWRmNTc1N2M5YTJiNWNmMmMyYjBmNmNkYTc5ZDliM2NjNCJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T15:22:25.445Z"
+    "at": "2026-11-28T16:15:16.279Z"
   }
 }
