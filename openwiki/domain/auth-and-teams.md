@@ -5,7 +5,7 @@ description: Detailed documentation of authentication flows (login, signup, OAut
 tags: [auth, teams, invitations, oauth, feature-flags, consents, domain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T16:15:16.279Z
+    at: 2026-11-29T16:21:10.871Z
 sources:
   - id: openwiki-source-4e7cd7f381c92e8c5d89f5c1
     resource: repo://NOTES.md
@@ -39,7 +39,7 @@ sources:
     resource: repo://src/routes.tsx
   - id: openwiki-source-c1d5327fe44e08cda82fcf83
     resource: repo://ulabase.setup.consents.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:21:10.871Z" }
 ---
 
 # Auth & Teams
@@ -226,7 +226,7 @@ The rule's condition:
 
 Crucially, `/users/me` is **not** excluded. Blocking it is what makes the gate work with zero probing on the client side: reading the user document is the first thing any app does on load, so session restoration trips the gate before anything else happens.
 
-The permission on `PATCH /users/{userId}` uses a `mergeRequest` to stamp the versions and timestamp server-side — the client sends `{"consents": []}` and states nothing about which versions are being accepted.
+The permission on `PATCH /users/{userId}` uses a `mergeRequest` to stamp the versions and timestamp server-side — the client sends `{"consents": []}` and states nothing about which versions are being accepted. The setup step for this permission checks the *stamped* `latestConsents` versions inside `mergeRequest` against `TOS_VERSION`/`PP_VERSION`, not merely the permission's presence, and the apply rewrites the permission in full. A version bump therefore updates both the rule's condition and the stamping permission on re-run: without that pairing, a user could accept against a rule demanding the new version while the permission stamps the old one, and be blocked for ever by a form that said it worked.
 
 The schema (`userConsentsSchema`) defines `latestConsents` (with `tos`, `pp`, and `acceptedAt`) and `consents` (the history array) on the user document. The `latestConsents` object requires `tos` and `pp`, but the top-level `latestConsents` and `consents` fields are not required — the document is validated on insert, before any consent exists. Only `_id` and `roles` are required at the top level: an invited user arrives with no password and an empty profile, and the initial team is attached after validation, so requiring anything else would refuse every registration and invitation. `acceptedAt` is a BSON date stored under the escaped key `_$date` so the schema parser does not read the type key as a value (the store reads it back as `$date`, and the setup's `canonical` comparator unescapes both forms before comparing).
 
@@ -249,7 +249,7 @@ The setup file [`ulabase.setup.consents.ts`](../../ulabase.setup.consents.ts) cr
 - **`subscribe(listener)`** — registers a callback; returns an unsubscribe function.
 - **`isBlocked()`** — reads the current flag.
 
-Session restoration errors are absorbed by the provider (`checkSession().catch(() => null)`) to keep the app usable when the user is simply signed out. `consentsOnError` is the only hook that sees *why* the session check failed — without it, "blocked by consents" and "not signed in" are indistinguishable. `package.json` declares `@ulabase/kit-react` at `^0.16.0`; `package-lock.json` resolves `@ulabase/kit` and `@ulabase/kit-react` at `0.16.0`.
+Session restoration errors are absorbed by the provider (`checkSession().catch(() => null)`) to keep the app usable when the user is simply signed out. `consentsOnError` is the only hook that sees *why* the session check failed — without it, "blocked by consents" and "not signed in" are indistinguishable. `package.json` declares `@ulabase/kit-react` at `^0.17.0` and `@ulabase/cli` at `^0.17.0`; `package-lock.json` resolves `@ulabase/kit`, `@ulabase/kit-react`, and `@ulabase/cli` at `0.17.0`.
 
 ### Client-Side Overlay
 

@@ -5,7 +5,7 @@ description: Task-routing entry point for the Ulabase React starter. Covers what
 tags: [quickstart, react, ulabase, starter]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T16:15:16.279Z
+    at: 2026-11-29T16:21:10.871Z
 sources:
   - id: openwiki-source-5093b074f16e0b77479219b2
     resource: repo://package-lock.json
@@ -37,7 +37,7 @@ sources:
     resource: repo://ulabase.setup.consents.ts
   - id: openwiki-source-34f568b222540eb11aa44859
     resource: repo://ulabase.setup.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:21:10.871Z" }
 ---
 
 # Ulabase Starter — React Quickstart
@@ -56,7 +56,7 @@ There is no server of yours to write, deploy, or pay for.
 - **Email verification, password reset**
 - **Team invitations** — one page (`/auth/activate` for a new user, `/invitations/accept` for an existing one) branching into a new-user "set password" form (calls `auth.activate()`) or an existing-user "log in and accept" form
 - **Teams** — list, create, and detail pages (members, invitations, settings); opening a team on `/teams` switches the active team via `auth.switchTeam()`
-- **Consents gate** — optional server-side enforcement: users must accept Terms of Service and Privacy Policy before using the app (status `451` from a Guards rule)
+- **Consents gate** — optional and server-enforced: users must accept Terms of Service and Privacy Policy before using the app (status `451` from a Guards rule). Only `ulabase.setup.consents.ts` creates it; without that file the gate never turns on.
 - **Authenticated shell** with placeholder for your app content
 - **Lazy-loaded routes** with code splitting
 
@@ -70,13 +70,33 @@ app, and lists the "make it yours" steps. It is a placeholder for your own first
 
 **The signed-in Home at `/home`** ([src/pages/home/Home.tsx](../src/pages/home/Home.tsx)) is the
 post-sign-in screen inside the authenticated frame: a feature grid whose on/off badges come from
-the current feature flags, and a "Fetch `/demo`" walkthrough of `auth.api()` — no setup steps of
-its own. Replace it with your content.
+the current feature flags, and a "Fetch `/demo`" walkthrough of `auth.api()`. The make-it-yours
+steps live on Welcome — Home carries no separate setup steps. Replace it with your content.
 
-Routing ([src/routes.tsx](../src/routes.tsx)): `/` renders Welcome, the catch-all `*` renders
-Welcome too, and a signed-in user who lands on `/` is sent on to `/home`. The signed-in app itself
-lives under `AuthGuard` → `Shell` with `home`, `teams`, `teams/new`, `teams/:id`, and `account`
-children.
+### Route map
+
+Everything below is declared in [src/routes.tsx](../src/routes.tsx) and lazy-loaded with code
+splitting. Flag-gated routes are registered only while their feature flag is on.
+
+| Path (`src/routes.tsx`) | Screen | Guard and gating |
+|-----|--------|------------------|
+| `auth/login` | Login | `PublicGuard` |
+| `auth/signup` | Signup | `PublicGuard`; registered when `emailRegistration` or `oauthLogin` |
+| `auth/verify` | Verify | `PublicGuard`; registered when `emailRegistration` |
+| `auth/forgot-password` | ForgotPassword | `PublicGuard`; registered when `passwordReset` |
+| `auth/reset-password` | ResetPassword | `PublicGuard`; registered when `passwordReset` |
+| `auth/activate` | Accept (invitation) | no guard — the invitee may be signed out or have no account yet; registered when `teamInvitations` |
+| `invitations/accept` | the same Accept page | no guard; registered when `teamInvitations` |
+| `/` | Welcome | a signed-in user who lands here is sent on to `home` |
+| `home` | Home | `AuthGuard` → `Shell` |
+| `teams` | Teams | `AuthGuard` → `Shell` |
+| `teams/new` | NewTeam | `AuthGuard` → `Shell` |
+| `teams/:id` | TeamDetail | `AuthGuard` → `Shell` |
+| `account` | Account | `AuthGuard` → `Shell` |
+| `*` (catch-all) | Welcome | — |
+
+The signed-in screens are children of a pathless layout route: `AuthGuard` wraps `Shell`, and the
+children keep their own paths.
 
 ## Quick Setup
 
@@ -179,21 +199,24 @@ This imports all steps from `ulabase.setup.ts` — except `appPointsAtService`, 
 last so the app is pointed at the service only after the gate is in place — and appends the
 gate's documents. The two versions the gate demands live in one place: `TOS_VERSION` and
 `PP_VERSION` constants at the top of the file (both `'2026-07-01'` in the starter). Bumping
-them and re-running the setup re-publishes the rule.
+them and re-running the setup re-publishes the rule and rewrites the acceptance permission so
+the versions it stamps match.
 
 | Step | Effect |
 |------|--------|
 | User schema stored | Stores `userConsentsSchema`, allowing `latestConsents` and `consents` fields on the user document |
 | Users collection validated | Binds the schema to `/users` via `jsonSchema.schemaId` |
-| Consent permission | Grants `user` role a scoped `PATCH /users/{userId}` for consents only, with a `mergeRequest` that stamps `latestConsents` and pushes onto the `consents` history server-side |
+| Consent permission | Grants `user` role a scoped `PATCH /users/{userId}` for consents only, with a `mergeRequest` that stamps `latestConsents` and pushes onto the `consents` history server-side; rewritten when `TOS_VERSION` / `PP_VERSION` change |
 | JWT claims | Adds `latestConsents/tos` and `latestConsents/pp` to the `auth` feature's `account-properties-claims` (added, not replaced) so the Guards rule can read them from the token |
 | Guards feature installed | Installs the `guards` feature if missing |
 | Guards rule | Blocks authenticated users with `451` when either version does not match — excludes `/auth`, `/token`, and the acceptance PATCH |
 
 The rule deliberately does **not** exempt `/users/me`: blocking that read is what makes the gate
 work with no probing on the client's side. Without this file, no request is ever answered `451`,
-so the consents overlay never renders. The app carries the client code either way — an unasked
-question is the absence of a rule on the server, not a flag in the client.
+so the consents overlay never renders. Only `ulabase.setup.consents.ts` creates the gate —
+`ulabase.setup.ts` never installs a rule, a schema, or a consent permission. The app carries the
+client code either way: an unasked question is the absence of a rule on the server, not a flag in
+the client.
 
 Either way, replace `public/terms.html` and `public/privacy.html` — they are placeholders.
 
@@ -257,20 +280,20 @@ locked column when you care about what runs.
 
 | Package | Kind | Declared (`package.json`) | Locked (`package-lock.json`) | Role |
 |---------|------|---------------------------|------------------------------|------|
-| `@ulabase/kit-react` | dependency | `^0.16.0` | `0.16.0` | Auth provider (`RhAuthProvider`), guards (`AuthGuard`, `PublicGuard`), `useAuth()` hook, token management |
+| `@ulabase/kit-react` | dependency | `^0.17.0` | `0.17.0` | Auth provider (`RhAuthProvider`), guards (`AuthGuard`, `PublicGuard`), `useAuth()` hook, token management |
 | `react` | dependency | `^19.3.1` | `19.3.1` | UI framework |
 | `react-dom` | dependency | `^19.3.1` | `19.3.1` | React renderer for the web |
 | `react-router-dom` | dependency | `^7.18.7` | `7.18.7` | Routing with `useRoutes`, lazy loading, nested routes |
-| `@ulabase/cli` | devDependency | `^0.16.0` | `0.16.0` | `ulabase` CLI for declarative service setup (`ulabase setup --srv <srvId>`) |
+| `@ulabase/cli` | devDependency | `^0.17.0` | `0.17.0` | `ulabase` CLI for declarative service setup (`ulabase setup --srv <srvId>`) |
 | `vite` | devDependency | `^8.4.0` | `8.4.0` | Build tool and dev server |
 | `vitest` | devDependency | `^5.1.2` | `5.1.2` | Test runner |
 | `typescript` | devDependency | `~5.6.0` | `5.6.3` | Type-checker used by `npm run build` |
 
 **Note:** `@ulabase/kit` (framework-agnostic auth logic and API client) is a transitive
 dependency — pulled in by both `@ulabase/kit-react` and `@ulabase/cli`, each of which pins it at
-exactly `0.16.0` — and is not listed directly in `package.json`. The lockfile resolves a single
-`node_modules/@ulabase/kit` entry at `0.16.0`, so that is the kit version present in
-`node_modules`, whatever the `^0.16.0` ranges suggest.
+exactly `0.17.0` — and is not listed directly in `package.json`. The lockfile resolves a single
+`node_modules/@ulabase/kit` entry at `0.17.0`, so that is the kit version present in
+`node_modules`, whatever the `^0.17.0` ranges suggest.
 
 ## Project Structure
 
