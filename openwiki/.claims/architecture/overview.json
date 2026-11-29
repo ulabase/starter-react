@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:063d74d31e87a35d9d570bd9f49b083e1e04a99fb7bf7a012991d9e6210b7fc5",
+  "pageVersion": "sha256:c4d68e345584aeac8b501208d7a5bf7a28434927bff5dc803926ccd7f13636e5",
   "claims": [
     {
       "id": "claim_f1326c781a8f4cf59af88e514102679d",
@@ -94,7 +94,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:fcb093acc56354472b28a73cb7202596192be756fff5e21b26fd0c4bf9784600"
+          "version": "repo-file-v1:sha256:4ab5f6cda9bfbe4a38c1e9bbbda65e8978e030dacfc05ae1248f6b8c1d9328f1"
         },
         {
           "resource": "repo://src/pages/welcome/Welcome.tsx",
@@ -205,10 +205,32 @@
           "version": "repo-file-v1:sha256:ef055cf6316bccad1ba3bed0c2111bf2142b74cec4c2ce56726b585d9394f6da"
         }
       ]
+    },
+    {
+      "id": "claim_934a37da86c944ae917594ca7f24a87f",
+      "statement": "The resolved application stack is @ulabase/kit-react 0.17.0 (depending on @ulabase/kit 0.17.0), React and React DOM 19.3.1, react-router-dom 7.18.7, and Vite 8.4.0 with @vitejs/plugin-react 6.3.0.",
+      "evidence": [
+        {
+          "resource": "repo://package-lock.json#L1160-L1186",
+          "version": "repo-lines-v1:sha256:07e2b8e57f41341b38d820cce47efaffe4f8162f5ba1025d101afea542c51f21:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMWMwNzgxNGI0M2QyNzM0Y2Q2YzdiZDUxNWRlMDI3Y2M1Mzc0YWRhMjFhMWVjMTRjODFmZTk1ZDUxMjM2ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MDlkY2E4MzU4OWE0ODFlOTIxYmNjNjQwZWM4YzFkOGY3MjEyMjE2ZTU5MzFhNTg4YTJlN2Y5NmM4YWYyYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzYWNkMjJhOTYyMGExOTFlMmYxZmQyNTgxMmQ4MTg4Y2QwMjlkM2VhZDE0MmJhMzFjNmM2ZGQ5MmY2MzQwM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZmFkZGUwOWI3Y2EzMWVmZTIwNWQ3ZmNjOTc0ZTY2M2Y3YjQyMjk1NzI1ZWZhNmI3N2I4MThiOGIzNTk1MDQifQ"
+        },
+        {
+          "resource": "repo://package-lock.json#L426-L447",
+          "version": "repo-lines-v1:sha256:768d8edfad0b6614ca17f64fc0fb1dd0038c3a5c29a70dbc8b7eb35a06eb6c13:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MWJkOTlmMDVkNGQ5NWE1MjRiMDVjZTQyYTc2MDQ4NTA2ZjQwYTMyOTFiMTI1YzdjZTI1NzBhYTg4NmNjZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MWU4YmY3MWYzMGY4NDQxNGRjMmU1OWZmODM1NzU4ZjdmM2MyY2QxMWVhYzZhMTA3OGQxZDc2NDg0ZjUyNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZDFkOTE1ODVlZWU3MDczNjJhMTJhMjA3NDM4OTgxYTBiODQ3ZTU1ZWE1MGQ5ZjNhZGZjNjc0ZjQ4MmM4ODQifQ"
+        },
+        {
+          "resource": "repo://package-lock.json#L982-L1033",
+          "version": "repo-lines-v1:sha256:0bf57701476fd652ff7464213e98c548bb42a45374ec53ea3a37e238f0a0d716:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhY2I5MTliZTMzNzY5NTJiNGIyMjZmY2U5ZTgyMTJjNjA2MWQ5ZGQ1NWE5MGI0Y2ZlMjlmMjRiMTM4ODRiYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmODFiOTE4ZDgyNmExMDRkZGJiOGNiZGVkNmNiNWQ3ZWI0MDMwYmI0ODQ3MzE3MGEzNzU0NmM0Yjg1MDY1YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZTk3MjcwOGEyYWI4M2IzYTgzMzRjY2ZiNWE5MzA0ZTQ1MDliNDdiNTQ2MDNhYTg2MjVjYmUxMDQ5MjZlN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MTVkYTMzZDliNjlmMGQ0ZWIwZTIxMTNlYjAyY2M2NWY4N2ZlYTE2OTY0NzBkMWJhYjZiMGYyMzFiMzFjYTAifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:4ab5f6cda9bfbe4a38c1e9bbbda65e8978e030dacfc05ae1248f6b8c1d9328f1"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-28T16:15:16.279Z"
+    "at": "2026-11-29T16:21:10.871Z"
   }
 }

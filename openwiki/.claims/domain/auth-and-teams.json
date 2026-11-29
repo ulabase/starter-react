@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:730c46b1a8cbb5a1fa7b55afa044977733304814f6830db30db87290c0009c2e",
+  "pageVersion": "sha256:51dab91078582136b466bbdcb8015fb9c58a622b009ba2f00974ac293c81b933",
   "claims": [
     {
       "id": "claim_a5b443d1a24d4104a2cbaf3507b03062",
@@ -15,7 +15,7 @@
           "version": "repo-lines-v1:sha256:152607e653da37f5f18e11d56b3e53c87e63a611c2dfc3bc59005995c4e38be8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NTQ3N2VkYWI3MTU2NTFlZjNmZDBhOGE1ZjgzYzYwMTM1YTIwYjNhMmI3N2MxYTc5N2EwZjZjODM1MmFkYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjVhODU2NTdiOGU4NTQwZjZmNWYyZWM3YjY2YjY2YWNiNzc3ZmJlNjQyY2E5M2I5N2QyNWU4NjBlZDM4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNjI4MGZjMDFmYzc1OWFhZGY4ODgwY2RmM2E4M2Q1YmIxYzZkNmNiYTJkNjdiZWEzOTRlZDUyMDI1ZWEzZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1MTM5YmE0ZDJjMmQ3MDhiZGE0MTA5ZmU3OGM2MWI0NjI3ZmExYTgxNTY1NGQxNmQzMTg0YmQxN2U0ZTRmODkifQ"
         },
         {
-          "resource": "repo://ulabase.setup.consents.ts#L282-L317",
+          "resource": "repo://ulabase.setup.consents.ts#L296-L331",
           "version": "repo-lines-v1:sha256:61bb3204eef5b835755b0b6f6ddeb8cd77fc51636fd8e642903f24bd6671900f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNmE0MTQ1MmIwMTVkNzk5Y2ExMDkwNTI5YWQwYTI2MTk1MjcwZDFlOTdiMjMwZDY5N2E3NGNjMzEzYzZhNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZTZmY2RkNGQ3Mjc0ODdlOGI4ZDdhNDM3N2YwNjJjZDFiY2U1OTQ0NGQ2ZDczYWE4OGNhNTg0OGY5NGI0ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZjA4YjUzZGJiNWUzN2MzNTIxMDllODQzOGQxMmYyNzVmNWYwYTJkZjZiZWVhMWExYjYyNDYyNDI1N2ZiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMifQ"
         }
       ]
@@ -61,8 +61,8 @@
           "version": "repo-lines-v1:sha256:a7e62637e5844c7562dbfa03907a6629e301c8459e138d6620c286460dea1cb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzNiNDlkMmMwMmMwMDlmY2UyODdlODFhNDE4ZGIxZTU2YzgzMDllMmJjODY5MWRiYmI5NDFkMWE0MzlkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NTQwYTBhZDQwYWMzZDBjZjVmNjU3NTQ5MGY5NTI0Y2FhN2M0MTg0ZmIwZTcxYjk3ZGJlYThhMDc4YmU4MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNmM4OGYyNWQyYjYxNDFiZDg4YTk2NmFkYjZiM2RmNzQxOTRmZGM3M2M5YjQ5MTM5MzliMmE1MmEzZTk5NjgifQ"
         },
         {
-          "resource": "repo://ulabase.setup.consents.ts#L220-L248",
-          "version": "repo-lines-v1:sha256:d691885900551d601f5fe1163ab4cf3a3794f941d8ea4050d1ed2ae1e06c83e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNWM2MjE2YjNjYmQ1NDZkM2I2OTFhN2NiMjExNjZjZDA0Yzc5OTlmZGI1MzY5OWUwZGI3ODYwNjc0NDgwNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NDliNTZkYWQ2OTczMWRlYWFhMzc3NDFiYWUzNWM1NWVlMjY5YWI0ZWI4ZTRhZDM1ODQ4YTYwNWFkYTViNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyMTIzNzI5N2Y0ZjQ0MGE2NWVjN2EyN2Y1YTBiYWUyYzMyMTRhN2U4MWIwNzFhMTRlNjZiMTBhYjMxMzljNjkifQ"
+          "resource": "repo://ulabase.setup.consents.ts#L220-L262",
+          "version": "repo-lines-v1:sha256:9626377cbf2d2122079008b4a36d79fd8f5da3867c4a47168b5afe5d39cf4c84:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNWM2MjE2YjNjYmQ1NDZkM2I2OTFhN2NiMjExNjZjZDA0Yzc5OTlmZGI1MzY5OWUwZGI3ODYwNjc0NDgwNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NDliNTZkYWQ2OTczMWRlYWFhMzc3NDFiYWUzNWM1NWVlMjY5YWI0ZWI4ZTRhZDM1ODQ4YTYwNWFkYTViNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyMTIzNzI5N2Y0ZjQ0MGE2NWVjN2EyN2Y1YTBiYWUyYzMyMTRhN2U4MWIwNzFhMTRlNjZiMTBhYjMxMzljNjkifQ"
         }
       ]
     },
@@ -107,7 +107,7 @@
       "statement": "The userConsentsSchema defines latestConsents (tos, pp, acceptedAt as a BSON date keyed _$date) and consents (the history array) on the user document. latestConsents requires tos and pp when present, but the top-level latestConsents and consents fields are optional because registration writes neither — only _id and roles are required. Two JWT claims — latestConsents/tos and latestConsents/pp — carry the versions in the token so the Guards rule can read them without a database round-trip; the claims setup step reads auth's account-properties-claims and adds these two entries via a Set-union (never replacing claims the service already carries), and deliberately excludes the consents history from the token (readable base64 JWT, grows forever). If either claim is missing, every authenticated user is blocked permanently.",
       "evidence": [
         {
-          "resource": "repo://ulabase.setup.consents.ts#L251-L275",
+          "resource": "repo://ulabase.setup.consents.ts#L265-L289",
           "version": "repo-lines-v1:sha256:4bd3daaf8213666dd87649a2f91d22ecbb0d85c018edc188f2f61381241cf693:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMzBhYjg1ZDg0ZDViNzI1N2RhMDQzYmFhMzIxZDQ2ZDYxZTM2MmVlMDA5MWM2NDVlMjExZmNkMDUwMjJiZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZTZmY2RkNGQ3Mjc0ODdlOGI4ZDdhNDM3N2YwNjJjZDFiY2U1OTQ0NGQ2ZDczYWE4OGNhNTg0OGY5NGI0ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NDliNTZkYWQ2OTczMWRlYWFhMzc3NDFiYWUzNWM1NWVlMjY5YWI0ZWI4ZTRhZDM1ODQ4YTYwNWFkYTViNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMDQ3ZmQzNjk2Zjc1ZTVkNjA4Zjc0Y2M2OGFhNmQ5OGZmZGJlMjUzMWZhMDYxMzNiOGEyMzE5NGJmMjZjOWEifQ"
         },
         {
@@ -189,7 +189,7 @@
       "statement": "The consents Guards rule is installed with action 'block', status_code 451 (the status src/consents-signal.ts keys on), and on_error 'allow', so a rule that cannot be evaluated does not lock everyone out. The setup step compares the rule's full condition text against CONDITION rather than merely the rule's presence, so bumping a version shows up as outstanding work, not as satisfied.",
       "evidence": [
         {
-          "resource": "repo://ulabase.setup.consents.ts#L293-L317",
+          "resource": "repo://ulabase.setup.consents.ts#L307-L331",
           "version": "repo-lines-v1:sha256:8e7dff726525e4432725fbe0493ca00e201668a7ae6c3b3802b5f7d25e4195a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NWM1N2IxZjE3MmJlMzZlNWVhY2I0YzNiMDhjYTFmMDMxYTFkMGIyZDc1NWRkMzkwNzg3ZmNkZmY5ZWFhOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZTZmY2RkNGQ3Mjc0ODdlOGI4ZDdhNDM3N2YwNjJjZDFiY2U1OTQ0NGQ2ZDczYWE4OGNhNTg0OGY5NGI0ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMDAzZDlkMGYwMDk2M2ViMTJhY2MyOTkyYWI4YzYxZjdjMjAzMmQzMGU2MDkzMGRkZDg2ZDJmZjc1ZDNiOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNGEzZmFmOWFiNTRmOThiZDAxYmUwNjEzMDkyZWMzZmYyNTA5ZTkxMmFiOGQwNzVhNzdlY2MxZTY5NTA4ZjMifQ"
         }
       ]
@@ -226,25 +226,35 @@
     },
     {
       "id": "claim_9311efcb70434466a739f68a16a58bfa",
-      "statement": "package.json declares @ulabase/kit-react at ^0.16.0 and package-lock.json resolves @ulabase/kit and @ulabase/kit-react at 0.16.0. The provider absorbs session-restore failures (checkSession().catch(() => null)) so signed-out users stay usable — without consentsOnError, \"blocked by consents\" and \"not signed in\" would be indistinguishable.",
+      "statement": "package.json declares @ulabase/kit-react at ^0.17.0 and @ulabase/cli at ^0.17.0; package-lock.json resolves @ulabase/kit, @ulabase/kit-react, and @ulabase/cli at 0.17.0. The provider absorbs session-restore failures (checkSession().catch(() => null)) so signed-out users stay usable — without consentsOnError, \"blocked by consents\" and \"not signed in\" would be indistinguishable.",
       "evidence": [
         {
           "resource": "repo://NOTES.md#L174-L176",
           "version": "repo-lines-v1:sha256:0527c1059716877673f955738f28e1cbb8ef45c1652d6b740e10620ee8b8491d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTljYmE4NGM5OTllNDc2YTYyNzQwMjgxYjY2NTVkMDdhODQ4NTMzZmIwYjdhODM0N2Q3YmU3ZmYxZWI3MTBjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA1MTFiNTQ1NGFiMmM4ZjAyNjI5NDg0M2E5YmYxZDg0MDA5ZDM2MWVlNWRhMWQxMjdmZDZkODJmMTczY2ZiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJlMGY1MThmZDM2MTFkOGU4NzA4YmIxZjQ2ZjJlMDhlODUzNjQ4Njc1NDc0OWZiMzhmMzllMjEyOGI4M2Y1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc3YjZhNjA2YTI5ZmVkNDczYjlmZmUyMWQxMjE1NGU4NzE1YWE1ZDc4YTdkMGQzYTczMmQ4ZDM0OGQ4MDcwMiJ9"
         },
         {
-          "resource": "repo://package-lock.json#L420-L432",
-          "version": "repo-lines-v1:sha256:5189f9d9935db018020aecbf37b6b909cc51050b7b5c3ee8b58097c221730945:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyOTIzMjY0NDNiODYwMTk0ZjdmZTVlZjgxOTQ2MjhhMjBlZWZhMmRkZjc4N2M3YjE2MWM5M2Y3NjhhYWE1ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMGIyMGZhYWM3NWMzNjYyMWNmZTFmYjM0ODM4YTVmYWQxYmEzYjM2NjFjYzRjM2E2NTVjZGRlODgyMGE4OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3N2M3MmNiMzhkNTRlMDRlOTZiMmMyMzRjNzNmMGU1NTQ3OGZjNzc4ZGExZTU4Yjg4Yzg3NGE1ZDA5ZjQ1M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNGQ2NWEwNTcyYWZmYzkzZDEyMDc1YWExODVlYThlNTI0NjI3OTEwY2ZlOGQ3ZmZmYTJlNDE4OWNmN2QxODQifQ"
+          "resource": "repo://package-lock.json#L406-L432",
+          "version": "repo-lines-v1:sha256:4bb119040a1193ab2594dc2b0f63386d32174fd5220378e91e5be798d984a415:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OWQ1NDIxNTVmMTI2Y2RkNDViYjMxNDRhNGI1YmFjOGFlYjUzMWU3YzgyYzRhMzUyOTgxYjc1ZmFmYjZkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5N2E1Y2I5ZmM4NjBmNjA5ZmRiNTg5ZTgwOTQ2NTI4NmE4Y2IxNWYzN2NjYjFkZGYxNTQ3ZGJiMmQzYmQyZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNTA2Y2Y4ZjAwNDFhNmI5ZThhYjUxMDcxZjg4ODgyNzYzYTFhODM5MzQ4YzQyYjQ2OTViNjhiZWU0ZmY3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNGQ2NWEwNTcyYWZmYzkzZDEyMDc1YWExODVlYThlNTI0NjI3OTEwY2ZlOGQ3ZmZmYTJlNDE4OWNmN2QxODQifQ"
         },
         {
-          "resource": "repo://package.json#L13-L13",
-          "version": "repo-lines-v1:sha256:ac15b345752940e1b69dd04b7ba0903c26039c13323c0a1d6d9491d67fcd70c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxNWIzNDU3NTI5NDBlMWI2OWRkMDRiN2JhMDkwM2MyNjAzOWMxMzMyM2MwYTFkNmQ5NDkxZDY3ZmNkNzBjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxNWIzNDU3NTI5NDBlMWI2OWRkMDRiN2JhMDkwM2MyNjAzOWMxMzMyM2MwYTFkNmQ5NDkxZDY3ZmNkNzBjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUzZTgyM2Y0NTI5YmY0NTRhOTkyMDQyODRmZTk0NWRmZGE5OWM5NzIyYzBlZDI4NzM0MzAxZDA3OWMwNjMwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQ1Y2VhYWJmZDIwYjJhYTIzNjFjNTlhYzQzYjU4YWRmNTc1N2M5YTJiNWNmMmMyYjBmNmNkYTc5ZDliM2NjNCJ9"
+          "resource": "repo://package.json#L13-L21",
+          "version": "repo-lines-v1:sha256:a5da6f679ccda84e36ed228b52550528fe292bfa70faaca4a3f755efadbfeac1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlZGNiN2I3OTk0ZGZmNWIwNDYwYjJmNmZkOWFhODM3NWUyOWMyYTIwOGFkNjEyMzc1MThmZmUxMmNiN2JjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1Njk2MDU0YTY5NWQ3ZmU1ZTRlYzQzMWJjZTc1Mjg0YjhmM2QxNWZiZTBiYzFjNGIyYjY1ZmY2MmMwNzQ4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUzZTgyM2Y0NTI5YmY0NTRhOTkyMDQyODRmZTk0NWRmZGE5OWM5NzIyYzBlZDI4NzM0MzAxZDA3OWMwNjMwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ZDc0M2I0MGU2NTY4NDRiYmFlYzkxNzZlYmMxMDRhOGY1YmZmOWRjYmUzNTA0MmU4NWNlYzNiMGVkOTc5OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dacf7310271147919db06b491b7474c3",
+      "statement": "The setup step for the userCanPatchOwnConsents permission compares the stamped latestConsents versions (tos and pp) inside the permission's mergeRequest against TOS_VERSION/PP_VERSION, not merely the permission's presence, and the apply rewrites the permission in full. A version bump therefore updates both the guard rule's condition and the stamping permission on re-run of the setup; without that pairing a user could accept against a rule demanding the new version while the permission stamps the old one, and be blocked permanently by a form that said it worked.",
+      "evidence": [
+        {
+          "resource": "repo://ulabase.setup.consents.ts#L220-L262",
+          "version": "repo-lines-v1:sha256:9626377cbf2d2122079008b4a36d79fd8f5da3867c4a47168b5afe5d39cf4c84:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNWM2MjE2YjNjYmQ1NDZkM2I2OTFhN2NiMjExNjZjZDA0Yzc5OTlmZGI1MzY5OWUwZGI3ODYwNjc0NDgwNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NDliNTZkYWQ2OTczMWRlYWFhMzc3NDFiYWUzNWM1NWVlMjY5YWI0ZWI4ZTRhZDM1ODQ4YTYwNWFkYTViNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyMTIzNzI5N2Y0ZjQ0MGE2NWVjN2EyN2Y1YTBiYWUyYzMyMTRhN2U4MWIwNzFhMTRlNjZiMTBhYjMxMzljNjkifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-28T16:15:16.279Z"
+    "at": "2026-11-29T16:21:10.871Z"
   }
 }

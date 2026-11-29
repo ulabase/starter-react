@@ -5,10 +5,12 @@ description: How the Ulabase React starter is put together — a Vite/React 19 S
 tags: [architecture, react, auth, routing, ulabase, consents]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T16:15:16.279Z
+    at: 2026-11-29T16:21:10.871Z
 sources:
   - id: openwiki-source-f8d10828394c4129061d5b0e
     resource: repo://index.html
+  - id: openwiki-source-5093b074f16e0b77479219b2
+    resource: repo://package-lock.json
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
@@ -35,12 +37,12 @@ sources:
     resource: repo://src/routes.tsx
   - id: openwiki-source-34f568b222540eb11aa44859
     resource: repo://ulabase.setup.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-28T16:15:16.279Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:21:10.871Z" }
 ---
 
 # Architecture Overview
 
-This page explains how the application boots, authenticates users, routes requests, enforces consents acceptance, and gates unconfigured deployments. The starter is a Vite/React 19 single-page app with no server of its own: accounts, teams and data live on the Ulabase service, and the browser calls that service directly.
+This page explains how the application boots, authenticates users, routes requests, enforces consents acceptance, and gates unconfigured deployments. The starter is a client-only single-page app — Vite 8 and React 19, as pinned in `package.json`/`package-lock.json` — with no server of its own: accounts, teams and data live on the Ulabase service, and the browser calls that service directly. `@ulabase/kit-react` 0.17.x provides `RhAuthProvider`, `useAuth()` and the `AuthGuard`/`PublicGuard` route guards; `react-router-dom` 7 provides the router.
 
 The whole chain is short: `main.tsx` mounts `RhAuthProvider` around `App`, which captures a fragment token and either shows the config screen or hands a feature-flag gated route tree to `ConsentsGate`, which in turn lets the router render the public pages or the signed-in `Shell`.
 
@@ -100,7 +102,9 @@ Boot sequence from `main.tsx` through the auth provider, config check, routed tr
 </StrictMode>
 ```
 
-The entrypoint is `src/main.tsx`, which renders `<RhAuthProvider>` from `@ulabase/kit-react` wrapping the entire app. The provider's `config.onError` is set to `consentsOnError` so that 451 responses raise the consents blocked flag. The provider manages auth state (user, teams, tokens) and exposes it via the [`useAuth()` hook](../domain/auth-and-teams.md).
+The entrypoint is `src/main.tsx`, which renders `<RhAuthProvider>` from `@ulabase/kit-react` (0.17.x) wrapping the entire app. The provider's `config.onError` is set to `consentsOnError` so that 451 responses raise the consents blocked flag. The provider manages auth state (user, teams, tokens) and exposes it via the [`useAuth()` hook](../domain/auth-and-teams.md).
+
+The stack this runs on, as resolved in `package-lock.json`: `@ulabase/kit-react` 0.17.0 (which depends on `@ulabase/kit` 0.17.0), React and React DOM 19.3.1, `react-router-dom` 7.18.7, and Vite 8.4.0 with `@vitejs/plugin-react` 6.3.0.
 
 ## Auth Provider
 
