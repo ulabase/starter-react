@@ -6,6 +6,7 @@ import { setJustSignedUp } from './just-signed-up';
 import { routes } from './routes';
 import { ConfigPage } from './ConfigPage';
 import { ConsentsGate } from './ConsentsGate';
+import { SessionStatus } from './SessionStatus';
 
 function consumeFragmentToken(): void {
   const hash = window.location.hash;
@@ -54,5 +55,10 @@ export function App() {
 
   // Above the router on purpose: a blocked user cannot pass AuthGuard, because
   // the session check is one of the requests the rule refuses.
-  return <ConsentsGate>{element}</ConsentsGate>;
+  return (
+    <ConsentsGate>
+      <SessionStatus />
+      {element}
+    </ConsentsGate>
+  );
 }
