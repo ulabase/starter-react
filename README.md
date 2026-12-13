@@ -20,7 +20,7 @@ Signing up is free.
 
 ```bash
 npx ulabase login --new-token
-npx ulabase app new --name my-app --starter react
+npx ulabase app new --name my-app --from starter-react
 cd my-app
 npm run dev
 ```
