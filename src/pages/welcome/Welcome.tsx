@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { useAuth } from '@ulabase/kit-react';
+import { useAuth, takeReturnUrl } from '@ulabase/kit-react';
 import { environment } from '../../environments/environment';
 // the steps, the code block and the pitch come from the home, the logo from the frame
 import '../home/Home.css';
@@ -69,7 +69,8 @@ export default function Welcome() {
   }, []);
 
   if (initializing) return null;
-  if (isAuthenticated) return <Navigate to="/home" replace />;
+  // signed in: back to the page the guard turned away, if any (a deep link), else the app
+  if (isAuthenticated) return <Navigate to={takeReturnUrl() ?? '/home'} replace />;
 
   const { emailRegistration, oauthLogin } = environment.features;
   const shown = AGENTS.find(a => a.id === agent) ?? AGENTS[0];
